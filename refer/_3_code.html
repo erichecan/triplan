@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700;900&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#324250",
+                    "surface-tint": "#2a6a3f",
+                    "on-primary-container": "#79bb87",
+                    "on-primary-fixed": "#00210c",
+                    "secondary": "#56642b",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#004b23",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c0c9be",
+                    "surface-dim": "#d8dbd5",
+                    "on-tertiary-fixed": "#0d1d2a",
+                    "outline": "#707970",
+                    "secondary-fixed-dim": "#bdce89",
+                    "tertiary-fixed": "#d4e4f6",
+                    "surface-variant": "#e1e3dd",
+                    "inverse-on-surface": "#eff2eb",
+                    "secondary-fixed": "#d9eaa3",
+                    "surface-container-highest": "#e1e3dd",
+                    "on-tertiary-container": "#9eaebf",
+                    "on-secondary-fixed-variant": "#3e4c16",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#394857",
+                    "on-secondary-fixed": "#161f00",
+                    "on-background": "#191d19",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f2f4ee",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#404941",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#b8c8da",
+                    "surface-container-high": "#e6e9e3",
+                    "on-primary-fixed-variant": "#0b5229",
+                    "inverse-primary": "#93d6a0",
+                    "surface-bright": "#f8faf4",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#191d19",
+                    "primary-fixed": "#aef2bb",
+                    "background": "#f8faf4",
+                    "primary-fixed-dim": "#93d6a0",
+                    "primary": "#003215",
+                    "surface-container": "#ecefe8",
+                    "inverse-surface": "#2e312d",
+                    "tertiary": "#1c2c39",
+                    "secondary-container": "#d6e7a1",
+                    "surface": "#f8faf4",
+                    "on-secondary-container": "#5a682f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "16px",
+                    "container-max": "1280px",
+                    "section-gap": "120px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "h3": ["Noto Serif"],
+                    "h1": ["Noto Serif"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "h2": ["Noto Serif"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "button": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "h3": ["28px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "600"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "h2": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "button": ["15px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border-b border-zinc-100 dark:border-zinc-800 shadow-sm dark:shadow-none">
+<button class="text-emerald-900 dark:text-emerald-500 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="text-xl font-serif font-bold text-emerald-900 dark:text-emerald-500">Eire Elite</span>
+<button class="text-emerald-900 dark:text-emerald-500 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[751px] flex items-end px-6 pb-12 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Irish Golf Greens" class="w-full h-full object-cover" data-alt="A cinematic, high-angle landscape shot of a lush, emerald green golf course on the rugged Irish coastline. The morning mist rolls over the manicured fairways and deep bunkers, under a dramatic, moody sky with hints of soft golden light breaking through. The atmosphere is one of quiet luxury and heritage, utilizing a palette of deep shamrock greens and misty greys to convey a premium, exclusive sporting experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUO6_3zlrypE52ZLYvqihkYqYR1XlJPH2YtSEO_cZrHgq3GXje5OYPSBeqZelm0R8tGZfyek6DWiJdJqyGYbU_JKlLAO_wMPwS_3msm-88TDjyXgxlEjGjY8fJScsjS_L1PXdu1loBLMiT_X0KL_UmfP6FZ4qYxlu4JwdvSRG04G4ceRZMg-LUBx4EfSbMil1Y4vcBnVv-QW_C6yV_keJbBXSJqvyLYkHOtqWsJ8qyLvbiZ4fIOc2KAjs7v1YL1aPYS8I-vOYlOmj_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/90 via-primary-container/40 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-md">
+<span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container font-label-caps text-label-caps rounded-full mb-4">GOLF TOURS 2024</span>
+<h1 class="font-h1 text-h1 text-white mb-4">Master the Greens of Ireland</h1>
+<p class="font-body-lg text-body-lg text-on-primary-container mb-8">Access to 300+ world-class courses including Adare Manor and Royal County Down.</p>
+<button class="bg-secondary text-on-secondary font-button text-button px-8 py-4 rounded-lg shadow-xl active:opacity-80 transition-all flex items-center gap-2">
+                    Inquire for Golf Tour
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Course Showcases (Asymmetric Bento-lite Grid) -->
+<section class="px-6 py-16 bg-white">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-h2 text-h2 text-primary">Legendary Courses</h2>
+<span class="text-secondary font-label-caps text-label-caps uppercase tracking-widest">01 / 03</span>
+</div>
+<div class="grid grid-cols-1 gap-8">
+<!-- Card 1: Adare Manor -->
+<div class="group relative bg-surface-container rounded-xl overflow-hidden shadow-sm transition-all duration-300">
+<div class="aspect-[4/5] relative">
+<img alt="Adare Manor" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-500" data-alt="Close-up detail of a pristine golf green at Adare Manor, showing the intricate texture of the grass and a white golf ball near the cup. The lighting is warm golden hour sunlight, highlighting the dew and the deep shamrock green tones of the course. The aesthetic is polished, editorial, and sophisticated, emphasizing the high-end sporting nature of the location." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCRwb-gDo0QPjk1Uo8LNhemHOv9kSnTvzKyGU5w6jbU3unysYFl_T60haAhWfcsynlqT7TodXtpoGQYBv3obOSGwOYL1Lmm21XK018aXIRT9pAHKG5JByy3iTHYTyLkbDHAMtAB1vveAjpBYwAZoNXJABDjcPApKJrRjsBv-OgcLseD228jcJP0hWDz2PtUY0VnAFuiQngMuoWzzK6_hahdzahX3yd2XxZji1R-zxMfqYq4M99EKn3gCHgcvLB25TsYuGeZd3h5SR-"/>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h3 class="font-h3 text-h3">Adare Manor</h3>
+<div class="flex gap-4 mt-1 opacity-90">
+<span class="flex items-center gap-1 text-sm"><span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span> Co. Limerick</span>
+<span class="flex items-center gap-1 text-sm"><span class="material-symbols-outlined text-[16px]" data-icon="star">star</span> Championship</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Royal County Down -->
+<div class="group relative bg-surface-container rounded-xl overflow-hidden shadow-sm transition-all duration-300">
+<div class="aspect-[16/9] relative">
+<img alt="Royal County Down" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-500" data-alt="Wide panoramic view of Royal County Down golf links with the Mourne Mountains in the soft-focus background. The rugged dunes are covered in golden gorse and wild grasses, contrasting with the vibrant shamrock green of the fairways. The lighting is cool and atmospheric, capturing the wild beauty of the Irish coast in a high-fidelity, luxury travel photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGgXZJqRxLlMF0Bd48ocKYKDcETknVfgJb0a9gjtSYS_U2EKckododAy20-YNCeNgbA80mtUJs71wDan9YiZVRt9qLdYjfsc9Cg3noSND5XkqDYz3xaop4IooWM9vbmwAxyHEFwYnegzdWxa5q0A8dOAkbhwFMwI1KCAOGpVrtFLhKlVsLlqtVZfUnlD7BEmmgRplJGgS2k7WUejmEFEn8V5iGaAhgAqBy8ec7IIbjezc9rQfrDAWAtaIe7_vh6-C9jyL4xqdRnpiP"/>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h3 class="font-h3 text-h3">Royal County Down</h3>
+<div class="flex gap-4 mt-1 opacity-90">
+<span class="flex items-center gap-1 text-sm"><span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span> Newcastle</span>
+<span class="flex items-center gap-1 text-sm"><span class="material-symbols-outlined text-[16px]" data-icon="psychology">psychology</span> Elite Difficulty</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Service Highlights (Tactile Glassmorphism) -->
+<section class="py-20 bg-primary-container relative">
+<div class="absolute inset-0 opacity-10">
+<div class="w-full h-full" style="background-image: radial-gradient(circle at 2px 2px, #fff 1px, transparent 0); background-size: 32px 32px;"></div>
+</div>
+<div class="relative z-10 px-6">
+<div class="mb-12">
+<span class="text-on-primary-container font-label-caps text-label-caps uppercase tracking-widest">Our Expertise</span>
+<h2 class="font-h2 text-h2 text-white mt-2">Pro-level logistics</h2>
+</div>
+<div class="space-y-6">
+<div class="bg-white/10 backdrop-blur-xl p-6 rounded-xl border border-white/20">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="sports_golf">sports_golf</span>
+</div>
+<h4 class="font-h3 text-body-lg font-bold text-white mb-2">Club Transport</h4>
+<p class="text-on-primary-container text-body-md">White-glove handling of your equipment from arrival to every tee-off point.</p>
+</div>
+<div class="bg-white/10 backdrop-blur-xl p-6 rounded-xl border border-white/20">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="airport_shuttle">airport_shuttle</span>
+</div>
+<h4 class="font-h3 text-body-lg font-bold text-white mb-2">Premium Fleet</h4>
+<p class="text-on-primary-container text-body-md">Luxury chauffeured transport tailored for groups and heavy golf gear storage.</p>
+</div>
+<div class="bg-white/10 backdrop-blur-xl p-6 rounded-xl border border-white/20">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="schedule">schedule</span>
+</div>
+<h4 class="font-h3 text-body-lg font-bold text-white mb-2">Tee-Time Management</h4>
+<p class="text-on-primary-container text-body-md">Guaranteed access to exclusive peak times at Ireland's most restricted courses.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="px-6 py-20 text-center bg-surface">
+<h2 class="font-h2 text-h2 text-primary mb-6">Ready for the Fairway?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 max-w-xs mx-auto">Our golf specialists curate bespoke itineraries that blend the sport with Ireland's finest luxury stays.</p>
+<div class="flex flex-col gap-4">
+<button class="w-full bg-primary text-on-primary font-button text-button py-5 rounded-lg active:scale-95 transition-transform">Inquire for Golf Tour</button>
+<button class="w-full border border-outline text-primary font-button text-button py-5 rounded-lg">Download 2024 Catalog</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 flex flex-col items-center gap-6 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800">
+<div class="text-lg font-serif font-bold text-emerald-900 dark:text-emerald-500">Eire Elite Travel</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-sans text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-emerald-800 transition-colors" href="#">Privacy Policy</a>
+<a class="font-sans text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-emerald-800 transition-colors" href="#">Terms of Service</a>
+<a class="font-sans text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-emerald-800 transition-colors" href="#">Social Media</a>
+</div>
+<p class="font-sans text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 text-center">© 2024 Eire Elite Travel. Crafted for the Discerning Traveler.</p>
+</footer>
+<!-- Mobile Bottom Nav (Suppressed for specialized task-focused layout but logic kept) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-xl border-t border-zinc-100 flex justify-around items-center py-4 z-50">
+<button class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-emerald-900 font-semibold">
+<span class="material-symbols-outlined" data-icon="golf_course">golf_course</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Golf</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Planner</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Contact</span>
+</button>
+</nav>
+</body></html>

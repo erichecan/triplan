@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Eire Elite - A Legacy of Excellence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#324250",
+                    "surface-tint": "#2a6a3f",
+                    "on-primary-container": "#79bb87",
+                    "on-primary-fixed": "#00210c",
+                    "secondary": "#56642b",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#004b23",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c0c9be",
+                    "surface-dim": "#d8dbd5",
+                    "on-tertiary-fixed": "#0d1d2a",
+                    "outline": "#707970",
+                    "secondary-fixed-dim": "#bdce89",
+                    "tertiary-fixed": "#d4e4f6",
+                    "surface-variant": "#e1e3dd",
+                    "inverse-on-surface": "#eff2eb",
+                    "secondary-fixed": "#d9eaa3",
+                    "surface-container-highest": "#e1e3dd",
+                    "on-tertiary-container": "#9eaebf",
+                    "on-secondary-fixed-variant": "#3e4c16",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#394857",
+                    "on-secondary-fixed": "#161f00",
+                    "on-background": "#191d19",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f2f4ee",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#404941",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#b8c8da",
+                    "surface-container-high": "#e6e9e3",
+                    "on-primary-fixed-variant": "#0b5229",
+                    "inverse-primary": "#93d6a0",
+                    "surface-bright": "#f8faf4",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#191d19",
+                    "primary-fixed": "#aef2bb",
+                    "background": "#f8faf4",
+                    "primary-fixed-dim": "#93d6a0",
+                    "primary": "#003215",
+                    "surface-container": "#ecefe8",
+                    "inverse-surface": "#2e312d",
+                    "tertiary": "#1c2c39",
+                    "secondary-container": "#d6e7a1",
+                    "surface": "#f8faf4",
+                    "on-secondary-container": "#5a682f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "16px",
+                    "container-max": "1280px",
+                    "section-gap": "120px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "h3": ["Noto Serif"],
+                    "h1": ["Noto Serif"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "h2": ["Noto Serif"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "button": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "h3": ["28px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "600"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "h2": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "button": ["15px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border-b border-zinc-100 dark:border-zinc-800 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-emerald-900 dark:text-emerald-500">menu</span>
+</button>
+<span class="text-xl font-serif font-bold text-emerald-900 dark:text-emerald-500">Eire Elite</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-emerald-900 dark:text-emerald-500">search</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-12">
+<!-- Hero Section -->
+<section class="px-4 py-12 text-center bg-surface">
+<span class="font-label-caps text-label-caps text-on-secondary-container bg-secondary-container px-3 py-1 rounded-full mb-4 inline-block">SUCCESS STORIES</span>
+<h1 class="font-h1 text-h1 text-primary mb-6">A Legacy of Excellence</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto">Providing unmatched security, discretion, and luxury transport for the world's most distinguished delegations.</p>
+</section>
+<!-- Diplomatic Missions: Asymmetric Bento Grid -->
+<section class="px-4 mb-section-gap">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-h2 text-h2 text-primary">Diplomatic Missions</h2>
+<span class="material-symbols-outlined text-surface-tint">verified</span>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Large Feature Card -->
+<div class="relative overflow-hidden rounded-xl shadow-lg h-64 group">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A formal diplomatic meeting in a grand Irish manor house. High-ranking officials in dark charcoal suits are seated around a polished mahogany table, discussing international affairs. The lighting is soft and golden from a classic chandelier, creating a somber yet prestigious atmosphere. The interior architecture features intricate crown molding and deep emerald green drapes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1-1BI2wUxBY8JbTxG3K1Aq4P-KgbIHeW6baZbb9nuP8hJKU7WtXwUb7ijmjWN-KXYbWrAlvIS4DQ0DSb0Dk9LIdcNv5wWVqMkHiikBEbfiwmvgFiDK-eG-g1Ha3791qLhyy4mjcEoYgDucxzhYuxR62aU9TE5JxE-Kcc444n3v4JW_TAe_Na45Ar6yKX3kt-9OL8qi5U3zIsHDUVvlRdzT1cpqWc7bwjgNu_n-_jC4sRsmCrAqv-hpIJIL0tIRst03UYpJ5qOA5IR"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent flex flex-col justify-end p-6">
+<span class="text-white/70 font-label-caps text-[10px] tracking-widest mb-1">EUROPEAN UNION SUMMIT</span>
+<h3 class="font-h3 text-h3 text-white">State Delegation Transport</h3>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-tertiary-container p-6 rounded-xl flex flex-col justify-between">
+<span class="material-symbols-outlined text-tertiary-fixed text-4xl">policy</span>
+<div class="mt-4">
+<p class="font-h3 text-xl text-white">45+</p>
+<p class="text-white/60 text-xs uppercase tracking-wider">Embassy Partners</p>
+</div>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl flex flex-col justify-between border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-4xl">military_tech</span>
+<div class="mt-4">
+<p class="font-h3 text-xl text-primary">Zero</p>
+<p class="text-on-surface-variant text-xs uppercase tracking-wider">Security Breaches</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Government Receptions & Fleet: Horizontal Scroll Gallery -->
+<section class="bg-primary py-16 mb-section-gap overflow-hidden">
+<div class="px-4 mb-8">
+<h2 class="font-h2 text-h2 text-on-primary-fixed">Government Receptions</h2>
+<p class="text-on-primary-container mt-2">Precision logistics for state visits and private VIP movements.</p>
+</div>
+<div class="flex gap-6 overflow-x-auto pb-8 px-4 snap-x">
+<!-- Fleet Card 1 -->
+<div class="min-w-[85vw] snap-center glass-card rounded-xl p-6 border border-white/20">
+<img class="w-full h-48 object-cover rounded-lg mb-6" data-alt="A sleek black Mercedes-Benz S-Class sedan parked in front of a historic Irish castle at twilight. The car's polished surface reflects the ambient blue hour light and the stone textures of the fortress. The scene is shot with a shallow depth of field, emphasizing the vehicle's clean lines and authoritative presence. The overall mood is one of quiet luxury and absolute privacy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSO69D2haY6cHFBnOOcp3GmmVfEhEBQzQk1iUgNEzQYlyt8YuHU6pUCDSch0G5CDuJRnBeXIW38jMXp0tSbQfyL8Bpm16LLCBBZSarLewq0eg63A_cbnuoa0sxsJ06nGMiAidFiW4ifF3H3HZbmua475jCqjqzghvNkT3uq1QhzZRsK15pXQbjPtKSzDFKMV7caJhEyTgF0MTMC91RAk8ptl12FAVDX0p_8PjP_uzoroT_Evm3SEGUzS2zRwxm5IVQDehtA2Zo4E7v"/>
+<h4 class="font-h3 text-primary mb-2">The Executive Fleet</h4>
+<p class="text-on-surface-variant text-sm mb-4">Mercedes-Benz S-Class Long Wheelbase. Fully armored options available upon request for state-level security requirements.</p>
+<div class="flex gap-4">
+<div class="flex items-center gap-1 text-primary text-xs font-bold uppercase">
+<span class="material-symbols-outlined text-sm">person_shield</span> Discretion
+                        </div>
+<div class="flex items-center gap-1 text-primary text-xs font-bold uppercase">
+<span class="material-symbols-outlined text-sm">wifi</span> Secure Link
+                        </div>
+</div>
+</div>
+<!-- Fleet Card 2 -->
+<div class="min-w-[85vw] snap-center glass-card rounded-xl p-6 border border-white/20">
+<img class="w-full h-48 object-cover rounded-lg mb-6" data-alt="A Mercedes-Benz V-Class luxury MPV with tinted windows driving through a misty Irish coastal road. The atmosphere is atmospheric and cool, with soft grey skies and lush green hills in the background. The vehicle represents professional diplomatic group transport, maintaining a high standard of elegance and functionality. The composition is cinematic and polished." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGaN4RKTlocGz9Ra3bk2AvisWdwhMIv7k_cLCmSoqGPKju8Ahpd6d2xIYuI9q2NBkA7jCIEqTo-qY5ivMVr8f1av02zl0ZtvFLJRkzMDbFI8my522QSfFwg9RjQlli17kc6WGUP6EeSUFD1CJFkS-dfYriGSTthBJ_prbqJz0oCxX9sNNqygxs3DK104AN1kgHzsaWVp2XlHYOdyr-f5NlL8PgJNToTdb2vm1PUqf-9PwiOyRp6ArKbCtNNrCp4ukRd3lrmTqu92kE"/>
+<h4 class="font-h3 text-primary mb-2">Diplomatic Group Transport</h4>
+<p class="text-on-surface-variant text-sm mb-4">Mercedes-Benz V-Class configured for mobile meetings. Integrated climate control and premium acoustic insulation.</p>
+<div class="flex gap-4">
+<div class="flex items-center gap-1 text-primary text-xs font-bold uppercase">
+<span class="material-symbols-outlined text-sm">groups</span> 7 Passengers
+                        </div>
+<div class="flex items-center gap-1 text-primary text-xs font-bold uppercase">
+<span class="material-symbols-outlined text-sm">table_rows</span> Conference Layout
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Fleet & Standards: Tactical List -->
+<section class="px-4 mb-section-gap">
+<div class="bg-surface-container-low rounded-2xl p-8 border border-zinc-200">
+<h2 class="font-h2 text-h2 text-primary mb-8 text-center">Protocol &amp; Standards</h2>
+<div class="space-y-8">
+<div class="flex gap-6">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white">person</span>
+</div>
+<div>
+<h4 class="font-h3 text-lg text-primary">Uniformed Chauffeurs</h4>
+<p class="text-on-surface-variant text-sm">Trained in advanced defensive driving and diplomatic protocol. Always impeccably presented in tailored charcoal suits.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white">translate</span>
+</div>
+<div>
+<h4 class="font-h3 text-lg text-primary">Multilingual Guides</h4>
+<p class="text-on-surface-variant text-sm">Cultural attaches fluent in 8+ languages, providing nuanced historical context and seamless translation services.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white">concierge</span>
+</div>
+<div>
+<h4 class="font-h3 text-lg text-primary">Concierge Level Service</h4>
+<p class="text-on-surface-variant text-sm">24/7 operations room monitoring all vehicle movements with real-time route optimization and security updates.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Client Testimonials -->
+<section class="px-4 mb-12">
+<div class="text-center mb-10">
+<h2 class="font-h2 text-h2 text-primary">Client Testimonials</h2>
+<div class="w-12 h-1 bg-amber-600 mx-auto mt-4"></div>
+</div>
+<div class="space-y-6">
+<div class="p-8 border-l-4 border-emerald-900 bg-white shadow-sm italic">
+<p class="text-on-surface text-lg font-serif mb-4">"The level of discretion and professional handling for our ministerial visit was beyond reproach. Eire Elite is the only choice for diplomatic travel in Ireland."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-zinc-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a distinguished man in a professional grey suit. He looks confident and serious, representing a high-ranking official. The background is a blurred office setting with soft, neutral tones. The aesthetic is clean and corporate, emphasizing trust and authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBtUvDsqu-YJvpPEItaStj0SH08Gc1JMS5yXEglyM8YU70aOyU_j8DMZTrLN3IaLZT-YtQXszSUO-Ru7ysTY6RvUz0U8GexnU9w4yY5UwOr3fVdiJCoomljMc7Mm1-NN6ZZvrfVwznqbDhpQJpRz9KRw9zJ8gvqhkJtHy9YbT9in-Q6g_aFukMZKlnyextQrJwowkO7_OZc3H2m1co4u4JIBxsfBPJoYXGz7jChjQZPAH3mJtxy5ZeV0YgzRv0tFshRqlHf0gH0f7P"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Protocol Officer</p>
+<p class="text-xs text-on-surface-variant">Foreign Affairs Delegation</p>
+</div>
+</div>
+</div>
+<div class="p-8 border-l-4 border-emerald-900 bg-white shadow-sm italic">
+<p class="text-on-surface text-lg font-serif mb-4">"A seamless experience from touchdown to departure. Their fleet is pristine, and the drivers are exceptional."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-zinc-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a professional woman in a navy blazer, looking elegant and trustworthy. The image is bright and airy, with a soft-focus background that looks like a high-end lounge. She exudes an aura of sophisticated success and global mobility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV_Op8tsaKbfpwqX3FqKbQNykQlRQqORZCISSd19aFY893Zc9-YjGoZo8bFOHTfMpsPEV_mH3KXIZeCiJMXpucQrKzYQuTGvFBJw0pSZsAecR-Ud_2hZjhgva-4KLWIe6mG8nPFxXbuSsKI38Eg-mFqueRGtxGSaQir3pRQWtlzVKJasq2McrMlJ3pgizxGdJEQQgq5OgZ2zQd4zoXULZJxWU8rdhzg1quAqi-aRZsV4x3AowB1Pyy2XmYQRTUPoI4COqaRi74Y3XE"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Managing Director</p>
+<p class="text-xs text-on-surface-variant">Global Investment Firm</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<section class="px-4 py-12 text-center bg-emerald-900 mx-4 rounded-3xl mb-12">
+<h2 class="font-h2 text-2xl text-white mb-4">Inquire About Our Services</h2>
+<p class="text-emerald-100/70 mb-8 px-4">Secure your mission with Ireland's premier luxury transport provider.</p>
+<button class="bg-amber-600 text-primary px-8 py-4 rounded-lg font-button text-button hover:bg-amber-500 transition-colors active:scale-95">
+                CONTACT PROTOCOL TEAM
+            </button>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full py-12 px-8 flex flex-col items-center gap-6 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800">
+<span class="text-lg font-serif font-bold text-emerald-900 dark:text-emerald-500">Eire Elite</span>
+<div class="flex gap-6">
+<a class="font-sans text-xs uppercase tracking-widest text-zinc-500 hover:text-emerald-800 transition-colors" href="#">Privacy Policy</a>
+<a class="font-sans text-xs uppercase tracking-widest text-zinc-500 hover:text-emerald-800 transition-colors" href="#">Terms of Service</a>
+<a class="font-sans text-xs uppercase tracking-widest text-zinc-500 hover:text-emerald-800 transition-colors" href="#">Social Media</a>
+</div>
+<p class="font-sans text-[10px] uppercase tracking-widest text-zinc-400 text-center">© 2024 Eire Elite Travel. Crafted for the Discerning Traveler.</p>
+</footer>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-lg border-t border-zinc-100 flex justify-around items-center py-3 px-2 z-50">
+<a class="flex flex-col items-center gap-1 text-zinc-500" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-zinc-500" href="#">
+<span class="material-symbols-outlined">golf_course</span>
+<span class="text-[10px] font-medium">Tours</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-zinc-500" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="text-[10px] font-medium">Planner</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-emerald-900 font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_graph</span>
+<span class="text-[10px]">Success</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-zinc-500" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="text-[10px] font-medium">Contact</span>
+</a>
+</nav>
+</body></html>

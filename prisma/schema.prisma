@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id         String   @id @default(cuid())
+  createdAt  DateTime @default(now())
+  budget     String
+  groupSize  Int
+  duration   Int
+  interests  String[]
+  travelDate String?
+  name       String?
+  wechat     String?
+  phone      String?
+  note       String?
+}
+
+model Route {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  title      String
+  subtitle   String?
+  duration   Int
+  category   String
+  region     String
+  priceFrom  Int
+  highlights String[]
+  days       Json
+  isHot      Boolean  @default(false)
+  isNew      Boolean  @default(false)
+  isGolf     Boolean  @default(false)
+  coverImage String?
+  createdAt  DateTime @default(now())
+}

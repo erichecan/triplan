@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅行灵感 — Eire Elite 爱尔兰精英旅行</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#003215",
+        "on-primary": "#ffffff",
+        "primary-container": "#004b23",
+        "on-primary-container": "#79bb87",
+        "inverse-primary": "#93d6a0",
+        "secondary": "#56642b",
+        "secondary-container": "#d6e7a1",
+        "on-secondary-container": "#5a682f",
+        "tertiary": "#1c2c39",
+        "tertiary-container": "#324250",
+        "on-tertiary-container": "#9eaebf",
+        "surface": "#f8faf4",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#f2f4ee",
+        "surface-container": "#ecefe8",
+        "surface-container-high": "#e6e9e3",
+        "surface-container-highest": "#e1e3dd",
+        "surface-dim": "#d8dbd5",
+        "on-surface": "#191d19",
+        "on-surface-variant": "#404941",
+        "outline": "#707970",
+        "outline-variant": "#c0c9be",
+        "inverse-surface": "#2e312d",
+        "inverse-on-surface": "#eff2eb",
+        "surface-tint": "#2a6a3f",
+        "error": "#ba1a1a",
+        "on-error": "#ffffff",
+        "background": "#f8faf4",
+        "on-background": "#191d19",
+        "surface-variant": "#e1e3dd",
+      },
+      fontFamily: {
+        "noto": ["Noto Serif", "serif"],
+        "jakarta": ["Plus Jakarta Sans", "sans-serif"],
+      },
+      fontSize: {
+        "h1": ["48px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "h2": ["36px", { lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "600" }],
+        "h3": ["28px", { lineHeight: "1.4", letterSpacing: "0em", fontWeight: "600" }],
+        "body-lg": ["18px", { lineHeight: "1.6", letterSpacing: "0em", fontWeight: "400" }],
+        "body-md": ["16px", { lineHeight: "1.6", letterSpacing: "0em", fontWeight: "400" }],
+        "label-caps": ["12px", { lineHeight: "1.2", letterSpacing: "0.1em", fontWeight: "700" }],
+        "button": ["15px", { lineHeight: "1", letterSpacing: "0.02em", fontWeight: "600" }],
+      },
+      borderRadius: {
+        DEFAULT: "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "2xl": "1rem",
+        "3xl": "1.5rem",
+        "full": "9999px",
+      },
+    }
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<style>
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8faf4; color: #191d19; }
+  .glass-nav { background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(192,201,190,0.4); }
+  .hero-bg { background-image: url('https://picsum.photos/seed/ireland-green-cliffs-ocean/1600/700'); background-size: cover; background-position: center 40%; }
+  .hero-overlay { background: linear-gradient(135deg, rgba(0,50,21,0.82) 0%, rgba(0,75,35,0.55) 50%, rgba(28,44,57,0.40) 100%); }
+  .route-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .route-card:hover { transform: scale(1.02) translateY(-4px); box-shadow: 0 20px 40px rgba(0,75,35,0.14); }
+  .tab-btn { transition: all 0.2s ease; }
+  .tab-btn.active { background: #003215; color: #ffffff; }
+  .tab-btn:not(.active):hover { background: #ecefe8; }
+  .featured-badge { background: linear-gradient(135deg, #003215, #56642b); }
+  .tag-chip { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .collection-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .collection-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,50,21,0.16); }
+  .search-bar { box-shadow: 0 4px 32px rgba(0,50,21,0.14); }
+  .hot-badge { background: linear-gradient(90deg, #c0392b, #e74c3c); }
+  .new-badge { background: linear-gradient(90deg, #1a6b3c, #27ae60); }
+  .gold-badge { background: linear-gradient(90deg, #8B6914, #c9982e); }
+  .rating-stars { color: #c9982e; }
+  .section-divider { height: 1px; background: linear-gradient(90deg, transparent, #c0c9be 20%, #c0c9be 80%, transparent); }
+  .filter-pill { transition: all 0.2s; cursor: pointer; }
+  .filter-pill.active, .filter-pill:hover { background: #004b23; color: #aef2bb; border-color: #004b23; }
+  .inspired-by-tag { background: rgba(174,242,187,0.15); border: 1px solid rgba(147,214,160,0.4); }
+  .mobile-filters { scrollbar-width: none; -ms-overflow-style: none; }
+  .mobile-filters::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════ -->
+<nav class="glass-nav fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-screen-xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2 shrink-0">
+      <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings:'FILL' 1">clover</span>
+      </div>
+      <span class="font-noto font-bold text-primary text-lg tracking-tight hidden sm:block">Eire Elite</span>
+    </a>
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-1">
+      <a href="#" class="px-4 py-2 text-sm font-jakarta font-medium text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-lg transition-all">首页</a>
+      <a href="#" class="px-4 py-2 text-sm font-jakarta font-medium text-primary bg-surface-container-low rounded-lg border-b-2 border-primary">旅行灵感</a>
+      <a href="#" class="px-4 py-2 text-sm font-jakarta font-medium text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-lg transition-all">爱尔兰介绍</a>
+      <a href="#" class="px-4 py-2 text-sm font-jakarta font-medium text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-lg transition-all">高尔夫专题</a>
+      <a href="#" class="px-4 py-2 text-sm font-jakarta font-medium text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-lg transition-all">关于我们</a>
+    </div>
+    <!-- CTA -->
+    <div class="flex items-center gap-2 shrink-0">
+      <a href="#" class="hidden sm:inline-flex items-center gap-1 px-4 py-2 text-sm font-jakarta font-semibold text-primary border border-primary rounded-lg hover:bg-primary hover:text-white transition-all">
+        <span class="material-symbols-outlined text-[16px]">edit_note</span>
+        定制行程
+      </a>
+      <button class="md:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[22px]">menu</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section class="hero-bg pt-16">
+  <div class="hero-overlay py-20 md:py-32">
+    <div class="max-w-screen-xl mx-auto px-4 md:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-inverse-primary text-label-caps font-jakarta mb-6">
+        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">auto_awesome</span>
+        精选真实旅客路线 · 持续更新
+      </div>
+      <h1 class="font-noto text-3xl md:text-5xl lg:text-h1 font-bold text-white mb-4 leading-tight">
+        别人都去了哪里？
+      </h1>
+      <p class="text-white/80 text-body-lg font-jakarta max-w-2xl mx-auto mb-10">
+        超过 200 条爱尔兰及周边经典路线，来自真实旅客的行程选择。
+        找到适合你的那一条，然后让我们帮你实现。
+      </p>
+      <!-- Search Bar -->
+      <div class="max-w-2xl mx-auto">
+        <div class="search-bar bg-white rounded-2xl p-2 flex items-center gap-2">
+          <div class="flex-1 flex items-center gap-2 px-3">
+            <span class="material-symbols-outlined text-outline text-[20px]">search</span>
+            <input type="text" placeholder="搜索目的地、路线主题或天数…" class="flex-1 bg-transparent outline-none text-on-surface font-jakarta text-[15px] placeholder-on-surface-variant/60 py-2">
+          </div>
+          <div class="hidden sm:flex items-center gap-1 px-3 border-l border-outline-variant">
+            <span class="material-symbols-outlined text-outline text-[18px]">calendar_month</span>
+            <span class="text-on-surface-variant text-sm font-jakarta">出发月份</span>
+          </div>
+          <button class="bg-primary text-white px-5 py-2.5 rounded-xl font-jakarta font-semibold text-[14px] flex items-center gap-1.5 hover:bg-primary-container transition-colors shrink-0">
+            <span class="material-symbols-outlined text-[16px]">search</span>
+            搜索
+          </button>
+        </div>
+        <!-- Quick Tags -->
+        <div class="flex flex-wrap justify-center gap-2 mt-4">
+          <span class="text-white/70 text-sm font-jakarta">热门：</span>
+          <a href="#" class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-sm font-jakarta hover:bg-white/25 transition-all">7天环岛</a>
+          <a href="#" class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-sm font-jakarta hover:bg-white/25 transition-all">爱尔兰+苏格兰</a>
+          <a href="#" class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-sm font-jakarta hover:bg-white/25 transition-all">蜜月之旅</a>
+          <a href="#" class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-sm font-jakarta hover:bg-white/25 transition-all">亲子游</a>
+          <a href="#" class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-sm font-jakarta hover:bg-white/25 transition-all">高尔夫</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Stats Strip -->
+  <div class="bg-primary">
+    <div class="max-w-screen-xl mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+        <div class="py-4 px-4 md:px-8 text-center">
+          <div class="text-2xl md:text-3xl font-noto font-bold text-inverse-primary">200+</div>
+          <div class="text-white/70 text-xs font-jakarta mt-0.5 tracking-wide uppercase">精选路线</div>
+        </div>
+        <div class="py-4 px-4 md:px-8 text-center">
+          <div class="text-2xl md:text-3xl font-noto font-bold text-inverse-primary">8</div>
+          <div class="text-white/70 text-xs font-jakarta mt-0.5 tracking-wide uppercase">目的地区域</div>
+        </div>
+        <div class="py-4 px-4 md:px-8 text-center">
+          <div class="text-2xl md:text-3xl font-noto font-bold text-inverse-primary">3–21</div>
+          <div class="text-white/70 text-xs font-jakarta mt-0.5 tracking-wide uppercase">天数范围</div>
+        </div>
+        <div class="py-4 px-4 md:px-8 text-center">
+          <div class="text-2xl md:text-3xl font-noto font-bold text-inverse-primary">全中文</div>
+          <div class="text-white/70 text-xs font-jakarta mt-0.5 tracking-wide uppercase">全程服务</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CATEGORY FILTERS + ROUTE GRID
+═══════════════════════════════════════════ -->
+<section class="py-12 md:py-16">
+  <div class="max-w-screen-xl mx-auto px-4 md:px-8">
+
+    <!-- Section Header -->
+    <div class="flex items-end justify-between mb-8 gap-4">
+      <div>
+        <p class="tag-chip text-secondary mb-2 font-jakarta">BROWSE ROUTES</p>
+        <h2 class="font-noto text-h3 md:text-h2 text-on-surface font-semibold">全部热门路线</h2>
+      </div>
+      <!-- Sort -->
+      <div class="hidden md:flex items-center gap-2">
+        <span class="text-sm text-on-surface-variant font-jakarta">排序：</span>
+        <select class="text-sm font-jakarta bg-surface-container border border-outline-variant rounded-lg px-3 py-1.5 text-on-surface outline-none">
+          <option>最受欢迎</option>
+          <option>价格从低</option>
+          <option>评分最高</option>
+          <option>天数最短</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Tabs (desktop) -->
+    <div class="hidden md:flex items-center gap-2 mb-8 flex-wrap">
+      <button class="tab-btn active px-5 py-2 rounded-full text-sm font-jakarta font-semibold border border-primary transition-all">全部路线</button>
+      <button class="tab-btn px-5 py-2 rounded-full text-sm font-jakarta font-semibold border border-outline-variant text-on-surface-variant transition-all">🍀 爱尔兰本岛</button>
+      <button class="tab-btn px-5 py-2 rounded-full text-sm font-jakarta font-semibold border border-outline-variant text-on-surface-variant transition-all">🏴󠁧󠁢󠁳󠁣󠁴󠁿 英国·苏格兰</button>
+      <button class="tab-btn px-5 py-2 rounded-full text-sm font-jakarta font-semibold border border-outline-variant text-on-surface-variant transition-all">❄️ 冰岛·北欧</button>
+      <button class="tab-btn px-5 py-2 rounded-full text-sm font-jakarta font-semibold border border-outline-variant text-on-surface-variant transition-all">🌍 跨国组合</button>
+      <button class="tab-btn px-5 py-2 rounded-full text-sm font-jakarta font-semibold border border-outline-variant text-on-surface-variant transition-all">⛳ 高尔夫专线</button>
+      <button class="tab-btn px-5 py-2 rounded-full text-sm font-jakarta font-semibold border border-outline-variant text-on-surface-variant transition-all">🏰 城堡蜜月</button>
+    </div>
+
+    <!-- Category Tabs (mobile — scrollable) -->
+    <div class="md:hidden mobile-filters overflow-x-auto flex gap-2 mb-6 pb-2">
+      <button class="tab-btn active shrink-0 px-4 py-2 rounded-full text-sm font-jakarta font-semibold border border-primary transition-all">全部</button>
+      <button class="tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-jakarta font-semibold border border-outline-variant text-on-surface-variant">爱尔兰</button>
+      <button class="tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-jakarta font-semibold border border-outline-variant text-on-surface-variant">英国苏格兰</button>
+      <button class="tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-jakarta font-semibold border border-outline-variant text-on-surface-variant">冰岛北欧</button>
+      <button class="tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-jakarta font-semibold border border-outline-variant text-on-surface-variant">跨国组合</button>
+      <button class="tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-jakarta font-semibold border border-outline-variant text-on-surface-variant">高尔夫</button>
+    </div>
+
+    <!-- Secondary Filters -->
+    <div class="flex flex-wrap gap-2 mb-8">
+      <span class="text-sm text-on-surface-variant font-jakarta self-center">筛选：</span>
+      <button class="filter-pill active px-3 py-1.5 rounded-full text-xs font-jakarta font-semibold border border-primary-container text-primary">5–7天</button>
+      <button class="filter-pill px-3 py-1.5 rounded-full text-xs font-jakarta font-semibold border border-outline-variant text-on-surface-variant">8–10天</button>
+      <button class="filter-pill px-3 py-1.5 rounded-full text-xs font-jakarta font-semibold border border-outline-variant text-on-surface-variant">11天以上</button>
+      <button class="filter-pill px-3 py-1.5 rounded-full text-xs font-jakarta font-semibold border border-outline-variant text-on-surface-variant">¥10,000以下</button>
+      <button class="filter-pill px-3 py-1.5 rounded-full text-xs font-jakarta font-semibold border border-outline-variant text-on-surface-variant">¥10,000–20,000</button>
+      <button class="filter-pill px-3 py-1.5 rounded-full text-xs font-jakarta font-semibold border border-outline-variant text-on-surface-variant">¥20,000+</button>
+      <button class="filter-pill px-3 py-1.5 rounded-full text-xs font-jakarta font-semibold border border-outline-variant text-on-surface-variant">家庭友好</button>
+      <button class="filter-pill px-3 py-1.5 rounded-full text-xs font-jakarta font-semibold border border-outline-variant text-on-surface-variant">蜜月推荐</button>
+    </div>
+
+    <!-- Route Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5">
+
+      <!-- Route 1 — Ireland Classic 7D (HOT) -->
+      <a href="route_detail.html" class="route-card bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col cursor-pointer">
+        <div class="relative overflow-hidden" style="padding-bottom:66%">
+          <img src="https://picsum.photos/seed/ireland-cliffs-moher/400/270" alt="爱尔兰经典7日" class="absolute inset-0 w-full h-full object-cover rounded-t-2xl transition-transform duration-500 hover:scale-105">
+          <div class="absolute top-2 left-2">
+            <span class="hot-badge text-white text-[10px] font-jakarta font-bold px-2 py-0.5 rounded-full tracking-wide">🔥 最热门</span>
+          </div>
+          <div class="absolute bottom-2 right-2">
+            <span class="bg-black/50 text-white text-[11px] font-jakarta px-2 py-0.5 rounded-lg">7天6夜</span>
+          </div>
+        </div>
+        <div class="p-3 flex flex-col flex-1">
+          <div class="flex items-center gap-1 mb-1">
+            <span class="tag-chip text-secondary font-jakarta">爱尔兰</span>
+          </div>
+          <h3 class="text-sm font-jakarta font-semibold text-on-surface leading-tight mb-1">爱尔兰经典环岛7日</h3>
+          <p class="text-xs text-on-surface-variant font-jakarta leading-relaxed mb-2 flex-1">都柏林·莫赫悬崖·戈尔韦·巨人堤道</p>
+          <div class="flex items-center justify-between">
+            <div class="text-primary font-semibold text-sm font-jakarta">¥16,800<span class="text-xs text-on-surface-variant font-normal">/人起</span></div>
+            <div class="flex items-center gap-0.5 rating-stars text-xs">
+              <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="text-on-surface-variant font-jakarta">4.9</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Route 2 — Dingle 5D -->
+      <a href="#" class="route-card bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col cursor-pointer">
+        <div class="relative overflow-hidden" style="padding-bottom:66%">
+          <img src="https://picsum.photos/seed/dingle-peninsula/400/270" alt="丁格尔半岛" class="absolute inset-0 w-full h-full object-cover rounded-t-2xl transition-transform duration-500 hover:scale-105">
+          <div class="absolute bottom-2 right-2">
+            <span class="bg-black/50 text-white text-[11px] font-jakarta px-2 py-0.5 rounded-lg">5天4夜</span>
+          </div>
+        </div>
+        <div class="p-3 flex flex-col flex-1">
+          <div class="flex items-center gap-1 mb-1">
+            <span class="tag-chip text-secondary font-jakarta">爱尔兰</span>
+          </div>
+          <h3 class="text-sm font-jakarta font-semibold text-on-surface leading-tight mb-1">凯里环·丁格尔半岛5日</h3>
+          <p class="text-xs text-on-surface-variant font-jakarta leading-relaxed mb-2 flex-1">科克·基拉尼·丁格尔·凯里</p>
+          <div class="flex items-center justify-between">
+            <div class="text-primary font-semibold text-sm font-jakarta">¥11,500<span class="text-xs text-on-surface-variant font-normal">/人起</span></div>
+            <div class="flex items-center gap-0.5 rating-stars text-xs">
+              <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="text-on-surface-variant font-jakarta">4.8</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Route 3 — Ireland + Scotland 10D (NEW) -->
+      <a href="#" class="route-card bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col cursor-pointer">
+        <div class="relative overflow-hidden" style="padding-bottom:66%">
+          <img src="https://picsum.photos/seed/scotland-highlands-castle/400/270" alt="爱尔兰苏格兰" class="absolute inset-0 w-full h-full object-cover rounded-t-2xl transition-transform duration-500 hover:scale-105">
+          <div class="absolute top-2 left-2">
+            <span class="new-badge text-white text-[10px] font-jakarta font-bold px-2 py-0.5 rounded-full tracking-wide">✦ 新上线</span>
+          </div>
+          <div class="absolute bottom-2 right-2">
+            <span class="bg-black/50 text-white text-[11px] font-jakarta px-2 py-0.5 rounded-lg">10天9夜</span>
+          </div>
+        </div>
+        <div class="p-3 flex flex-col flex-1">
+          <div class="flex items-center gap-1 mb-1">
+            <span class="tag-chip text-tertiary font-jakarta">跨国组合</span>
+          </div>
+          <h3 class="text-sm font-jakarta font-semibold text-on-surface leading-tight mb-1">爱尔兰+苏格兰双岛10日</h3>
+          <p class="text-xs text-on-surface-variant font-jakarta leading-relaxed mb-2 flex-1">都柏林·贝尔法斯特·格拉斯哥·高地</p>
+          <div class="flex items-center justify-between">
+            <div class="text-primary font-semibold text-sm font-jakarta">¥23,800<span class="text-xs text-on-surface-variant font-normal">/人起</span></div>
+            <div class="flex items-center gap-0.5 rating-stars text-xs">
+              <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="text-on-surface-variant font-jakarta">4.9</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Route 4 — Golf 7D -->
+      <a href="#" class="route-card bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col cursor-pointer">
+        <div class="relative overflow-hidden" style="padding-bottom:66%">
+          <img src="https://picsum.photos/seed/golf-ireland-ocean/400/270" alt="高尔夫" class="absolute inset-0 w-full h-full object-cover rounded-t-2xl transition-transform duration-500 hover:scale-105">
+          <div class="absolute top-2 left-2">
+            <span class="gold-badge text-white text-[10px] font-jakarta font-bold px-2 py-0.5 rounded-full tracking-wide">⛳ 高尔夫</span>
+          </div>
+          <div class="absolute bottom-2 right-2">
+            <span class="bg-black/50 text-white text-[11px] font-jakarta px-2 py-0.5 rounded-lg">7天6夜</span>
+          </div>
+        </div>
+        <div class="p-3 flex flex-col flex-1">
+          <div class="flex items-center gap-1 mb-1">
+            <span class="tag-chip text-[#8B6914] font-jakarta">高尔夫专线</span>
+          </div>
+          <h3 class="text-sm font-jakarta font-semibold text-on-surface leading-tight mb-1">爱尔兰顶级球场7日巡礼</h3>
+          <p class="text-xs text-on-surface-variant font-jakarta leading-relaxed mb-2 flex-1">皇家波特拉什·老球场·巴利班尼恩</p>
+          <div class="flex items-center justify-between">
+            <div class="text-primary font-semibold text-sm font-jakarta">¥38,000<span class="text-xs text-on-surface-variant font-normal">/人起</span></div>
+            <div class="flex items-center gap-0.5 rating-stars text-xs">
+              <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="text-on-surface-variant font-jakarta">5.0</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Route 5 — Iceland 8D -->
+      <a href="#" class="route-card bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col cursor-pointer">
+        <div class="relative overflow-hidden" style="padding-bottom:66%">
+          <img src="https://picsum.photos/seed/iceland-northern-lights/400/270" alt="冰岛" class="absolute inset-0 w-full h-full object-cover rounded-t-2xl transition-transform duration-500 hover:scale-105">
+          <div class="absolute bottom-2 right-2">
+            <span class="bg-black/50 text-white text-[11px] font-jakarta px-2 py-0.5 rounded-lg">8天7夜</span>
+          </div>
+        </div>
+        <div class="p-3 flex flex-col flex-1">
+          <div class="flex items-center gap-1 mb-1">
+            <span class="tag-chip text-on-tertiary-container font-jakarta" style="color:#394857">冰岛北欧</span>
+          </div>
+          <h3 class="text-sm font-jakarta font-semibold text-on-surface leading-tight mb-1">冰岛极光·火山8日环岛</h3>
+          <p class="text-xs text-on-surface-variant font-jakarta leading-relaxed mb-2 flex-1">雷克雅未克·黄金圈·冰川·北极光</p>
+          <div class="flex items-center justify-between">
+            <div class="text-primary font-semibold text-sm font-jakarta">¥28,500<span class="text-xs text-on-surface-variant font-normal">/人起</span></div>
+            <div class="flex items-center gap-0.5 rating-stars text-xs">
+              <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="text-on-surface-variant font-jakarta">4.8</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Route 6 — Castle Honeymoon 5D -->
+      <a href="#" class="route-card bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col cursor-pointer">
+        <div class="relative overflow-hidden" style="padding-bottom:66%">
+          <img src="https://picsum.photos/seed/ireland-castle-honeymoon/400/270" alt="城堡蜜月" class="absolute inset-0 w-full h-full object-cover rounded-t-2xl transition-transform duration-500 hover:scale-105">
+          <div class="absolute top-2 left-2">
+            <span class="bg-rose-500/90 text-white text-[10px] font-jakarta font-bold px-2 py-0.5 rounded-full tracking-wide">💑 蜜月专属</span>
+          </div>
+          <div class="absolute bottom-2 right-2">
+            <span class="bg-black/50 text-white text-[11px] font-jakarta px-2 py-0.5 rounded-lg">5天4夜</span>
+          </div>
+        </div>
+        <div class="p-3 flex flex-col flex-1">
+          <div class="flex items-center gap-1 mb-1">
+            <span class="tag-chip text-secondary font-jakarta">爱尔兰</span>
+          </div>
+          <h3 class="text-sm font-jakarta font-semibold text-on-surface leading-tight mb-1">爱尔兰城堡蜜月5日</h3>
+          <p class="text-xs text-on-surface-variant font-jakarta leading-relaxed mb-2 flex-1">艾什福德城堡·阿达尔庄园·丁格尔</p>
+          <div class="flex items-center justify-between">
+            <div class="text-primary font-semibold text-sm font-jakarta">¥42,000<span class="text-xs text-on-surface-variant font-normal">/人起</span></div>
+            <div class="flex items-center gap-0.5 rating-stars text-xs">
+              <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="text-on-surface-variant font-jakarta">4.9</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Route 7 — Dublin + London 9D -->
+      <a href="#" class="route-card bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col cursor-pointer">
+        <div class="relative overflow-hidden" style="padding-bottom:66%">
+          <img src="https://picsum.photos/seed/london-tower-bridge/400/270" alt="英爱联游" class="absolute inset-0 w-full h-full object-cover rounded-t-2xl transition-transform duration-500 hover:scale-105">
+          <div class="absolute bottom-2 right-2">
+            <span class="bg-black/50 text-white text-[11px] font-jakarta px-2 py-0.5 rounded-lg">9天8夜</span>
+          </div>
+        </div>
+        <div class="p-3 flex flex-col flex-1">
+          <div class="flex items-center gap-1 mb-1">
+            <span class="tag-chip text-tertiary font-jakarta">跨国组合</span>
+          </div>
+          <h3 class="text-sm font-jakarta font-semibold text-on-surface leading-tight mb-1">爱尔兰+英格兰双城9日</h3>
+          <p class="text-xs text-on-surface-variant font-jakarta leading-relaxed mb-2 flex-1">都柏林·巨人堤道·曼彻斯特·伦敦</p>
+          <div class="flex items-center justify-between">
+            <div class="text-primary font-semibold text-sm font-jakarta">¥21,500<span class="text-xs text-on-surface-variant font-normal">/人起</span></div>
+            <div class="flex items-center gap-0.5 rating-stars text-xs">
+              <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="text-on-surface-variant font-jakarta">4.7</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Route 8 — West Ireland 6D -->
+      <a href="#" class="route-card bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col cursor-pointer">
+        <div class="relative overflow-hidden" style="padding-bottom:66%">
+          <img src="https://picsum.photos/seed/galway-connemara/400/270" alt="西部爱尔兰" class="absolute inset-0 w-full h-full object-cover rounded-t-2xl transition-transform duration-500 hover:scale-105">
+          <div class="absolute bottom-2 right-2">
+            <span class="bg-black/50 text-white text-[11px] font-jakarta px-2 py-0.5 rounded-lg">6天5夜</span>
+          </div>
+        </div>
+        <div class="p-3 flex flex-col flex-1">
+          <div class="flex items-center gap-1 mb-1">
+            <span class="tag-chip text-secondary font-jakarta">爱尔兰</span>
+          </div>
+          <h3 class="text-sm font-jakarta font-semibold text-on-surface leading-tight mb-1">戈尔韦·康尼马拉荒野6日</h3>
+          <p class="text-xs text-on-surface-variant font-jakarta leading-relaxed mb-2 flex-1">戈尔韦·阿伦群岛·莫赫悬崖·科罗尼</p>
+          <div class="flex items-center justify-between">
+            <div class="text-primary font-semibold text-sm font-jakarta">¥14,200<span class="text-xs text-on-surface-variant font-normal">/人起</span></div>
+            <div class="flex items-center gap-0.5 rating-stars text-xs">
+              <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="text-on-surface-variant font-jakarta">4.8</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Route 9 — Norway Fjord 10D -->
+      <a href="#" class="route-card bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col cursor-pointer">
+        <div class="relative overflow-hidden" style="padding-bottom:66%">
+          <img src="https://picsum.photos/seed/norway-fjord/400/270" alt="挪威峡湾" class="absolute inset-0 w-full h-full object-cover rounded-t-2xl transition-transform duration-500 hover:scale-105">
+          <div class="absolute bottom-2 right-2">
+            <span class="bg-black/50 text-white text-[11px] font-jakarta px-2 py-0.5 rounded-lg">10天9夜</span>
+          </div>
+        </div>
+        <div class="p-3 flex flex-col flex-1">
+          <div class="flex items-center gap-1 mb-1">
+            <span class="tag-chip text-on-tertiary-container font-jakarta" style="color:#394857">冰岛北欧</span>
+          </div>
+          <h3 class="text-sm font-jakarta font-semibold text-on-surface leading-tight mb-1">挪威峡湾·极光10日深度</h3>
+          <p class="text-xs text-on-surface-variant font-jakarta leading-relaxed mb-2 flex-1">奥斯陆·卑尔根·布道石·北角</p>
+          <div class="flex items-center justify-between">
+            <div class="text-primary font-semibold text-sm font-jakarta">¥32,000<span class="text-xs text-on-surface-variant font-normal">/人起</span></div>
+            <div class="flex items-center gap-0.5 rating-stars text-xs">
+              <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="text-on-surface-variant font-jakarta">4.9</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Route 10 — Family Ireland 8D -->
+      <a href="#" class="route-card bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col cursor-pointer">
+        <div class="relative overflow-hidden" style="padding-bottom:66%">
+          <img src="https://picsum.photos/seed/ireland-family-farm/400/270" alt="亲子游" class="absolute inset-0 w-full h-full object-cover rounded-t-2xl transition-transform duration-500 hover:scale-105">
+          <div class="absolute top-2 left-2">
+            <span class="bg-blue-500/90 text-white text-[10px] font-jakarta font-bold px-2 py-0.5 rounded-full tracking-wide">👨‍👩‍👧 亲子</span>
+          </div>
+          <div class="absolute bottom-2 right-2">
+            <span class="bg-black/50 text-white text-[11px] font-jakarta px-2 py-0.5 rounded-lg">8天7夜</span>
+          </div>
+        </div>
+        <div class="p-3 flex flex-col flex-1">
+          <div class="flex items-center gap-1 mb-1">
+            <span class="tag-chip text-secondary font-jakarta">爱尔兰</span>
+          </div>
+          <h3 class="text-sm font-jakarta font-semibold text-on-surface leading-tight mb-1">爱尔兰亲子农庄体验8日</h3>
+          <p class="text-xs text-on-surface-variant font-jakarta leading-relaxed mb-2 flex-1">都柏林动物园·农庄体验·海豚湾</p>
+          <div class="flex items-center justify-between">
+            <div class="text-primary font-semibold text-sm font-jakarta">¥18,500<span class="text-xs text-on-surface-variant font-normal">/人起</span></div>
+            <div class="flex items-center gap-0.5 rating-stars text-xs">
+              <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="text-on-surface-variant font-jakarta">4.8</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+    </div><!-- end grid -->
+
+    <!-- Load More -->
+    <div class="text-center mt-10">
+      <button class="inline-flex items-center gap-2 px-8 py-3 rounded-full border-2 border-primary text-primary font-jakarta font-semibold text-[15px] hover:bg-primary hover:text-white transition-all">
+        <span class="material-symbols-outlined text-[18px]">expand_more</span>
+        加载更多路线（共200+条）
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     中国旅客最爱 — FEATURED
+═══════════════════════════════════════════ -->
+<section class="py-16 md:py-20 bg-gradient-to-br from-primary-container to-primary">
+  <div class="max-w-screen-xl mx-auto px-4 md:px-8">
+
+    <div class="flex items-end justify-between mb-10 gap-4">
+      <div>
+        <p class="tag-chip text-inverse-primary mb-2 font-jakarta">中国旅客最爱</p>
+        <h2 class="font-noto text-h3 md:text-h2 text-white font-semibold">每年超2000人选择的路线</h2>
+        <p class="text-white/70 font-jakarta mt-2">来自微信、小红书、抖音用户的真实选择数据</p>
+      </div>
+      <a href="#" class="shrink-0 hidden md:inline-flex items-center gap-1 text-inverse-primary font-jakarta font-semibold text-sm hover:gap-2 transition-all">
+        查看全部
+        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Featured 1 — Large card -->
+      <a href="route_detail.html" class="md:col-span-1 route-card bg-white/10 border border-white/20 rounded-3xl overflow-hidden backdrop-blur-sm cursor-pointer">
+        <div class="relative overflow-hidden" style="padding-bottom:60%">
+          <img src="https://picsum.photos/seed/giant-causeway-epic/600/360" alt="" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="hot-badge text-white text-[10px] font-jakarta font-bold px-2 py-0.5 rounded-full">🏆 #1 全年最热</span>
+              <span class="bg-white/20 text-white text-[10px] font-jakarta px-2 py-0.5 rounded-full">7天6夜</span>
+            </div>
+            <h3 class="text-white font-noto font-semibold text-lg leading-tight">爱尔兰经典环岛7日<br>都柏林出发深度游</h3>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="flex -space-x-2">
+              <div class="w-7 h-7 rounded-full bg-secondary-container border-2 border-white flex items-center justify-center text-xs font-bold text-secondary">李</div>
+              <div class="w-7 h-7 rounded-full bg-primary-container border-2 border-white flex items-center justify-center text-xs font-bold text-inverse-primary">王</div>
+              <div class="w-7 h-7 rounded-full bg-surface-container-high border-2 border-white flex items-center justify-center text-xs font-bold text-on-surface">张</div>
+            </div>
+            <span class="text-white/80 text-xs font-jakarta">今年已有 <span class="text-inverse-primary font-bold">486</span> 位旅客完成此线</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="text-inverse-primary font-bold text-lg font-jakarta">¥16,800<span class="text-white/60 text-xs font-normal">/人起</span></div>
+            <div class="flex items-center gap-1 text-[#c9982e] text-sm">
+              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+              <span class="text-white font-jakarta font-semibold">4.9</span>
+              <span class="text-white/60 text-xs font-jakarta">(312条评价)</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Featured list -->
+      <div class="md:col-span-2 flex flex-col gap-4">
+
+        <a href="#" class="route-card bg-white/10 border border-white/20 rounded-2xl overflow-hidden backdrop-blur-sm cursor-pointer flex gap-4 p-4">
+          <img src="https://picsum.photos/seed/scotland-glencoe/200/130" alt="" class="w-24 md:w-32 h-20 md:h-24 object-cover rounded-xl shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="tag-chip text-inverse-primary font-jakarta">#2 热门</span>
+              <span class="bg-white/15 text-white text-[10px] font-jakarta px-2 py-0.5 rounded-full">10天9夜</span>
+            </div>
+            <h3 class="text-white font-noto font-semibold text-sm md:text-base leading-snug mb-1">爱尔兰+苏格兰双岛10日联游</h3>
+            <p class="text-white/60 text-xs font-jakarta mb-2 hidden md:block">都柏林→贝尔法斯特→爱丁堡→高地→格拉斯哥</p>
+            <div class="flex items-center justify-between">
+              <div class="text-inverse-primary font-bold text-sm font-jakarta">¥23,800<span class="text-white/60 text-xs font-normal">/人起</span></div>
+              <div class="flex items-center gap-1 text-[#c9982e] text-xs">
+                <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">star</span>
+                <span class="text-white font-jakarta">4.9 <span class="text-white/50">(198)</span></span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="route-card bg-white/10 border border-white/20 rounded-2xl overflow-hidden backdrop-blur-sm cursor-pointer flex gap-4 p-4">
+          <img src="https://picsum.photos/seed/iceland-glacier/200/130" alt="" class="w-24 md:w-32 h-20 md:h-24 object-cover rounded-xl shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="tag-chip text-inverse-primary font-jakarta">#3 热门</span>
+              <span class="bg-white/15 text-white text-[10px] font-jakarta px-2 py-0.5 rounded-full">8天7夜</span>
+            </div>
+            <h3 class="text-white font-noto font-semibold text-sm md:text-base leading-snug mb-1">冰岛极光追踪8日自驾环岛</h3>
+            <p class="text-white/60 text-xs font-jakarta mb-2 hidden md:block">雷克雅未克→黄金圈→南岸冰川→米湖→北极光</p>
+            <div class="flex items-center justify-between">
+              <div class="text-inverse-primary font-bold text-sm font-jakarta">¥28,500<span class="text-white/60 text-xs font-normal">/人起</span></div>
+              <div class="flex items-center gap-1 text-[#c9982e] text-xs">
+                <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">star</span>
+                <span class="text-white font-jakarta">4.8 <span class="text-white/50">(154)</span></span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="route-card bg-white/10 border border-white/20 rounded-2xl overflow-hidden backdrop-blur-sm cursor-pointer flex gap-4 p-4">
+          <img src="https://picsum.photos/seed/ireland-golf-links/200/130" alt="" class="w-24 md:w-32 h-20 md:h-24 object-cover rounded-xl shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="gold-badge text-white text-[10px] font-jakarta font-bold px-2 py-0.5 rounded-full">⛳ 高尔夫</span>
+              <span class="bg-white/15 text-white text-[10px] font-jakarta px-2 py-0.5 rounded-full">7天6夜</span>
+            </div>
+            <h3 class="text-white font-noto font-semibold text-sm md:text-base leading-snug mb-1">爱尔兰顶级球场7日朝圣</h3>
+            <p class="text-white/60 text-xs font-jakarta mb-2 hidden md:block">皇家波特拉什·老球场·巴利班尼恩·欧申</p>
+            <div class="flex items-center justify-between">
+              <div class="text-inverse-primary font-bold text-sm font-jakarta">¥38,000<span class="text-white/60 text-xs font-normal">/人起</span></div>
+              <div class="flex items-center gap-1 text-[#c9982e] text-xs">
+                <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1">star</span>
+                <span class="text-white font-jakarta">5.0 <span class="text-white/50">(87)</span></span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     THEMED COLLECTIONS
+═══════════════════════════════════════════ -->
+<section class="py-16 md:py-20 bg-surface">
+  <div class="max-w-screen-xl mx-auto px-4 md:px-8">
+
+    <div class="text-center mb-12">
+      <p class="tag-chip text-secondary mb-3 font-jakarta">THEMED COLLECTIONS</p>
+      <h2 class="font-noto text-h3 md:text-h2 text-on-surface font-semibold mb-3">按心情选行程</h2>
+      <p class="text-on-surface-variant font-jakarta text-body-md max-w-xl mx-auto">不知道去哪里？从你最想要的旅行感受开始。</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+
+      <!-- Collection 1 — Honeymoon -->
+      <a href="#" class="collection-card relative rounded-3xl overflow-hidden cursor-pointer" style="min-height: 280px;">
+        <img src="https://picsum.photos/seed/ireland-castle-romantic/400/560" alt="蜜月" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute top-4 left-4">
+          <div class="w-10 h-10 rounded-xl bg-rose-500/90 flex items-center justify-center text-white text-xl">💑</div>
+        </div>
+        <div class="absolute bottom-5 left-4 right-4">
+          <h3 class="font-noto text-white font-semibold text-lg mb-1">蜜月之旅</h3>
+          <p class="text-white/70 text-xs font-jakarta mb-2">城堡入住 · 私人晚宴 · 惊喜定制</p>
+          <div class="flex items-center gap-1 text-white/80 text-xs font-jakarta">
+            <span class="material-symbols-outlined text-[12px]">grid_view</span>
+            18条路线
+          </div>
+        </div>
+      </a>
+
+      <!-- Collection 2 — Family -->
+      <a href="#" class="collection-card relative rounded-3xl overflow-hidden cursor-pointer" style="min-height: 280px;">
+        <img src="https://picsum.photos/seed/ireland-family-castle/400/560" alt="亲子" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute top-4 left-4">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/90 flex items-center justify-center text-white text-xl">👨‍👩‍👧‍👦</div>
+        </div>
+        <div class="absolute bottom-5 left-4 right-4">
+          <h3 class="font-noto text-white font-semibold text-lg mb-1">亲子家庭</h3>
+          <p class="text-white/70 text-xs font-jakarta mb-2">农场体验 · 城堡探秘 · 海豚湾</p>
+          <div class="flex items-center gap-1 text-white/80 text-xs font-jakarta">
+            <span class="material-symbols-outlined text-[12px]">grid_view</span>
+            24条路线
+          </div>
+        </div>
+      </a>
+
+      <!-- Collection 3 — Golf -->
+      <a href="#" class="collection-card relative rounded-3xl overflow-hidden cursor-pointer" style="min-height: 280px;">
+        <img src="https://picsum.photos/seed/golf-links-ocean-green/400/560" alt="高尔夫" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute top-4 left-4">
+          <div class="w-10 h-10 rounded-xl bg-[#8B6914]/90 flex items-center justify-center text-white text-xl">⛳</div>
+        </div>
+        <div class="absolute bottom-5 left-4 right-4">
+          <h3 class="font-noto text-white font-semibold text-lg mb-1">高尔夫朝圣</h3>
+          <p class="text-white/70 text-xs font-jakarta mb-2">300+球场 · 世界百强 · 专属球车</p>
+          <div class="flex items-center gap-1 text-white/80 text-xs font-jakarta">
+            <span class="material-symbols-outlined text-[12px]">grid_view</span>
+            32条路线
+          </div>
+        </div>
+      </a>
+
+      <!-- Collection 4 — Culture & Whiskey -->
+      <a href="#" class="collection-card relative rounded-3xl overflow-hidden cursor-pointer" style="min-height: 280px;">
+        <img src="https://picsum.photos/seed/ireland-whiskey-pub/400/560" alt="文化美食" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute top-4 left-4">
+          <div class="w-10 h-10 rounded-xl bg-amber-700/90 flex items-center justify-center text-white text-xl">🥃</div>
+        </div>
+        <div class="absolute bottom-5 left-4 right-4">
+          <h3 class="font-noto text-white font-semibold text-lg mb-1">文化美食深度</h3>
+          <p class="text-white/70 text-xs font-jakarta mb-2">威士忌蒸馏厂 · 古堡酒宴 · 传统音乐</p>
+          <div class="flex items-center gap-1 text-white/80 text-xs font-jakarta">
+            <span class="material-symbols-outlined text-[12px]">grid_view</span>
+            21条路线
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     MAP — REGIONAL GRID
+═══════════════════════════════════════════ -->
+<section class="py-16 md:py-20 bg-surface-container-low">
+  <div class="max-w-screen-xl mx-auto px-4 md:px-8">
+
+    <div class="flex items-end justify-between mb-10 gap-4">
+      <div>
+        <p class="tag-chip text-secondary mb-2 font-jakarta">BY DESTINATION</p>
+        <h2 class="font-noto text-h3 md:text-h2 text-on-surface font-semibold">按目的地浏览</h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+
+      <a href="#" class="group relative rounded-2xl overflow-hidden cursor-pointer" style="aspect-ratio:1">
+        <img src="https://picsum.photos/seed/dublin-city/300/300" alt="都柏林" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10"></div>
+        <div class="absolute bottom-3 left-3 right-3">
+          <div class="text-white font-noto font-semibold text-sm">都柏林</div>
+          <div class="text-white/60 text-xs font-jakarta">36条路线</div>
+        </div>
+      </a>
+
+      <a href="#" class="group relative rounded-2xl overflow-hidden cursor-pointer" style="aspect-ratio:1">
+        <img src="https://picsum.photos/seed/galway-bay/300/300" alt="戈尔韦" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10"></div>
+        <div class="absolute bottom-3 left-3 right-3">
+          <div class="text-white font-noto font-semibold text-sm">戈尔韦</div>
+          <div class="text-white/60 text-xs font-jakarta">28条路线</div>
+        </div>
+      </a>
+
+      <a href="#" class="group relative rounded-2xl overflow-hidden cursor-pointer" style="aspect-ratio:1">
+        <img src="https://picsum.photos/seed/cork-ireland/300/300" alt="科克" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10"></div>
+        <div class="absolute bottom-3 left-3 right-3">
+          <div class="text-white font-noto font-semibold text-sm">科克·凯里</div>
+          <div class="text-white/60 text-xs font-jakarta">22条路线</div>
+        </div>
+      </a>
+
+      <a href="#" class="group relative rounded-2xl overflow-hidden cursor-pointer" style="aspect-ratio:1">
+        <img src="https://picsum.photos/seed/belfast-northern/300/300" alt="贝尔法斯特" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10"></div>
+        <div class="absolute bottom-3 left-3 right-3">
+          <div class="text-white font-noto font-semibold text-sm">北爱尔兰</div>
+          <div class="text-white/60 text-xs font-jakarta">19条路线</div>
+        </div>
+      </a>
+
+      <a href="#" class="group relative rounded-2xl overflow-hidden cursor-pointer" style="aspect-ratio:1">
+        <img src="https://picsum.photos/seed/edinburgh-scotland/300/300" alt="苏格兰" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10"></div>
+        <div class="absolute bottom-3 left-3 right-3">
+          <div class="text-white font-noto font-semibold text-sm">苏格兰</div>
+          <div class="text-white/60 text-xs font-jakarta">24条路线</div>
+        </div>
+      </a>
+
+      <a href="#" class="group relative rounded-2xl overflow-hidden cursor-pointer" style="aspect-ratio:1">
+        <img src="https://picsum.photos/seed/reykjavik-iceland/300/300" alt="冰岛" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10"></div>
+        <div class="absolute bottom-3 left-3 right-3">
+          <div class="text-white font-noto font-semibold text-sm">冰岛·北欧</div>
+          <div class="text-white/60 text-xs font-jakarta">31条路线</div>
+        </div>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TRAVEL DIARIES — 旅客真实记录
+═══════════════════════════════════════════ -->
+<section class="py-16 md:py-20 bg-surface">
+  <div class="max-w-screen-xl mx-auto px-4 md:px-8">
+
+    <div class="flex items-end justify-between mb-10 gap-4">
+      <div>
+        <p class="tag-chip text-secondary mb-2 font-jakarta">REAL TRAVEL STORIES</p>
+        <h2 class="font-noto text-h3 md:text-h2 text-on-surface font-semibold">旅客真实游记</h2>
+        <p class="text-on-surface-variant font-jakarta mt-2">不是广告稿，是真实的旅行感受</p>
+      </div>
+      <a href="#" class="shrink-0 hidden md:inline-flex items-center gap-1 text-primary font-jakarta font-semibold text-sm hover:gap-2 transition-all">
+        查看全部游记
+        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Diary 1 -->
+      <div class="bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/40">
+        <div class="relative overflow-hidden" style="padding-bottom:56%">
+          <img src="https://picsum.photos/seed/ireland-travel-diary-1/600/340" alt="" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center font-bold text-secondary text-sm">陈</div>
+            <div>
+              <div class="text-white text-xs font-jakarta font-semibold">陈女士·上海</div>
+              <div class="text-white/70 text-[11px] font-jakarta">2024年5月 · 蜜月之旅</div>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center gap-1 mb-2">
+            <span class="inspired-by-tag text-primary text-xs font-jakarta font-semibold px-2 py-0.5 rounded-full">爱尔兰城堡蜜月5日</span>
+          </div>
+          <p class="text-on-surface-variant text-sm font-jakarta leading-relaxed line-clamp-3">
+            "艾什福德城堡简直超出了我的所有想象，我们住在王室套房，晚餐是烛光古堡宴，
+            窗外是科里布湖的晚霞——这是我见过最美的婚礼旅行。"
+          </p>
+          <div class="flex items-center gap-1 mt-3 rating-stars text-xs">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="text-on-surface-variant ml-1 font-jakarta">5.0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diary 2 -->
+      <div class="bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/40">
+        <div class="relative overflow-hidden" style="padding-bottom:56%">
+          <img src="https://picsum.photos/seed/giant-causeway-diary/600/340" alt="" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center font-bold text-inverse-primary text-sm">张</div>
+            <div>
+              <div class="text-white text-xs font-jakarta font-semibold">张先生·北京</div>
+              <div class="text-white/70 text-[11px] font-jakarta">2024年7月 · 家庭游</div>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center gap-1 mb-2">
+            <span class="inspired-by-tag text-primary text-xs font-jakarta font-semibold px-2 py-0.5 rounded-full">爱尔兰经典环岛7日</span>
+          </div>
+          <p class="text-on-surface-variant text-sm font-jakarta leading-relaxed line-clamp-3">
+            "巨人堤道的时候女儿说'爸爸这是哪里呀，是魔法世界吗？'那个时刻我真的很感动。
+            司机Kevin普通话很好，一路讲解得非常专业，比国内旅行团好太多了。"
+          </p>
+          <div class="flex items-center gap-1 mt-3 rating-stars text-xs">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="text-on-surface-variant ml-1 font-jakarta">5.0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diary 3 -->
+      <div class="bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/40">
+        <div class="relative overflow-hidden" style="padding-bottom:56%">
+          <img src="https://picsum.photos/seed/golf-ireland-diary/600/340" alt="" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-on-surface text-sm">王</div>
+            <div>
+              <div class="text-white text-xs font-jakarta font-semibold">王总·深圳</div>
+              <div class="text-white/70 text-[11px] font-jakarta">2024年9月 · 高尔夫</div>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center gap-1 mb-2">
+            <span class="inspired-by-tag text-primary text-xs font-jakarta font-semibold px-2 py-0.5 rounded-full">高尔夫球场7日</span>
+          </div>
+          <p class="text-on-surface-variant text-sm font-jakarta leading-relaxed line-clamp-3">
+            "皇家波特拉什是我打过最美的球场。站在第16洞往海里看，我觉得这辈子值了。
+            帮我们预定的caddy是本地老师傅，对每个洞都如数家珍，这才是真正的高尔夫朝圣。"
+          </p>
+          <div class="flex items-center gap-1 mt-3 rating-stars text-xs">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="text-on-surface-variant ml-1 font-jakarta">5.0</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CTA SECTION
+═══════════════════════════════════════════ -->
+<section class="py-20 md:py-28 bg-primary relative overflow-hidden">
+  <div class="absolute inset-0 opacity-5">
+    <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-inverse-primary translate-x-1/3 -translate-y-1/3"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-secondary -translate-x-1/3 translate-y-1/3"></div>
+  </div>
+  <div class="max-w-screen-xl mx-auto px-4 md:px-8 text-center relative z-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-inverse-primary text-label-caps font-jakarta mb-6">
+      <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1">support_agent</span>
+      都柏林本地团队 · 全程中文
+    </div>
+    <h2 class="font-noto text-3xl md:text-h2 lg:text-h1 font-bold text-white mb-4">
+      看好了路线？<br>让我们来帮你实现。
+    </h2>
+    <p class="text-white/75 font-jakarta text-body-lg max-w-xl mx-auto mb-10">
+      我们不是国内的中间商，我们就在爱尔兰本地。
+      选好路线，填写你的出发时间和人数，3小时内我们给你发正式报价。
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-inverse-primary text-primary rounded-xl font-jakarta font-bold text-[16px] hover:bg-white transition-all shadow-lg">
+        <span class="material-symbols-outlined text-[20px]">edit_note</span>
+        开始定制我的行程
+      </a>
+      <a href="#" class="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-white/40 text-white rounded-xl font-jakarta font-semibold text-[15px] hover:bg-white/10 transition-all">
+        <span class="material-symbols-outlined text-[20px]">chat</span>
+        加微信咨询顾问
+      </a>
+    </div>
+    <!-- Trust row -->
+    <div class="flex flex-wrap justify-center gap-6 mt-12 text-white/60 text-xs font-jakarta">
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-inverse-primary text-[16px]" style="font-variation-settings:'FILL' 1">verified</span>
+        中国大使馆指定接待
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-inverse-primary text-[16px]" style="font-variation-settings:'FILL' 1">local_taxi</span>
+        都柏林本地直营车队
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-inverse-primary text-[16px]" style="font-variation-settings:'FILL' 1">star</span>
+        小红书4.9分 · 2000+评价
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-inverse-primary text-[16px]" style="font-variation-settings:'FILL' 1">support_agent</span>
+        3小时内响应报价
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="bg-inverse-surface text-inverse-on-surface py-12 md:py-16">
+  <div class="max-w-screen-xl mx-auto px-4 md:px-8">
+    <div class="grid md:grid-cols-4 gap-8 mb-10">
+      <!-- Brand -->
+      <div class="md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-inverse-primary/20 flex items-center justify-center">
+            <span class="material-symbols-outlined text-inverse-primary text-[18px]" style="font-variation-settings:'FILL' 1">clover</span>
+          </div>
+          <span class="font-noto font-bold text-white text-lg">Eire Elite</span>
+        </div>
+        <p class="text-inverse-on-surface/60 text-sm font-jakarta leading-relaxed">
+          爱尔兰本地精英旅行服务，都柏林直营团队，中国大使馆官方接待资质。
+        </p>
+      </div>
+      <!-- Destinations -->
+      <div>
+        <h4 class="text-white font-jakarta font-semibold text-sm mb-4 uppercase tracking-wider">目的地</h4>
+        <ul class="space-y-2 text-sm font-jakarta text-inverse-on-surface/60">
+          <li><a href="#" class="hover:text-inverse-primary transition-colors">爱尔兰本岛</a></li>
+          <li><a href="#" class="hover:text-inverse-primary transition-colors">苏格兰·英格兰</a></li>
+          <li><a href="#" class="hover:text-inverse-primary transition-colors">冰岛·挪威</a></li>
+          <li><a href="#" class="hover:text-inverse-primary transition-colors">跨国组合</a></li>
+        </ul>
+      </div>
+      <!-- Services -->
+      <div>
+        <h4 class="text-white font-jakarta font-semibold text-sm mb-4 uppercase tracking-wider">服务</h4>
+        <ul class="space-y-2 text-sm font-jakarta text-inverse-on-surface/60">
+          <li><a href="#" class="hover:text-inverse-primary transition-colors">行程定制</a></li>
+          <li><a href="#" class="hover:text-inverse-primary transition-colors">高尔夫专线</a></li>
+          <li><a href="#" class="hover:text-inverse-primary transition-colors">商务接待</a></li>
+          <li><a href="#" class="hover:text-inverse-primary transition-colors">机场专车</a></li>
+        </ul>
+      </div>
+      <!-- Contact -->
+      <div>
+        <h4 class="text-white font-jakarta font-semibold text-sm mb-4 uppercase tracking-wider">联系我们</h4>
+        <ul class="space-y-3 text-sm font-jakarta text-inverse-on-surface/60">
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[15px] text-inverse-primary">chat</span>
+            微信：eire_elite
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[15px] text-inverse-primary">smartphone</span>
+            抖音：@EireElite爱尔兰
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[15px] text-inverse-primary">mail</span>
+            hello@eireelite.com
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[15px] text-inverse-primary">location_on</span>
+            都柏林市中心 · 爱尔兰
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="h-px bg-white/10 mb-6"></div>
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-inverse-on-surface/40 font-jakarta">
+      <div>© 2024 Eire Elite Ireland. 都柏林本地直营 · 无中间商</div>
+      <div class="flex items-center gap-4">
+        <a href="#" class="hover:text-inverse-primary transition-colors">隐私政策</a>
+        <a href="#" class="hover:text-inverse-primary transition-colors">服务条款</a>
+        <a href="#" class="hover:text-inverse-primary transition-colors">退款政策</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.closest('.flex, .mobile-filters').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Filter pills
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      pill.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>

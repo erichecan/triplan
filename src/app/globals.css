@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Emerald Sovereign Color Tokens ── */
+  --color-primary: #003215;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #004b23;
+  --color-on-primary-container: #79bb87;
+  --color-inverse-primary: #93d6a0;
+  --color-surface-tint: #2a6a3f;
+
+  --color-secondary: #56642b;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #d6e7a1;
+  --color-on-secondary-container: #5a682f;
+
+  --color-tertiary: #1c2c39;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #324250;
+  --color-on-tertiary-container: #9eaebf;
+
+  --color-surface: #f8faf4;
+  --color-surface-dim: #d8dbd5;
+  --color-surface-bright: #f8faf4;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f2f4ee;
+  --color-surface-container: #ecefe8;
+  --color-surface-container-high: #e6e9e3;
+  --color-surface-container-highest: #e1e3dd;
+  --color-surface-variant: #e1e3dd;
+
+  --color-on-surface: #191d19;
+  --color-on-surface-variant: #404941;
+  --color-outline: #707970;
+  --color-outline-variant: #c0c9be;
+
+  --color-inverse-surface: #2e312d;
+  --color-inverse-on-surface: #eff2eb;
+
+  --color-background: #f8faf4;
+  --color-on-background: #191d19;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --color-primary-fixed: #aef2bb;
+  --color-primary-fixed-dim: #93d6a0;
+  --color-on-primary-fixed: #00210c;
+  --color-on-primary-fixed-variant: #0b5229;
+
+  /* Warm Gold accent for premium CTAs */
+  --color-gold: #c9982e;
+  --color-on-gold: #1a0e00;
+
+  /* ── Typography ── */
+  --font-serif: "Noto Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* ── Border Radius ── */
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* ── Spacing ── */
+  --spacing-unit: 8px;
+  --spacing-gutter: 24px;
+  --spacing-section: 120px;
+  --width-container: 1280px;
+}
+
+/* ── Base ── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+}
+
+/* ── Glassmorphism Nav ── */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(192, 201, 190, 0.4);
+}
+
+/* ── Card Hover Lift ── */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: scale(1.02) translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 75, 35, 0.14);
+}
+
+/* ── Green Tint Shadow ── */
+.shadow-green-sm {
+  box-shadow: 0 2px 8px rgba(0, 75, 35, 0.08);
+}
+.shadow-green-md {
+  box-shadow: 0 8px 24px rgba(0, 75, 35, 0.10);
+}
+.shadow-green-lg {
+  box-shadow: 0 16px 40px rgba(0, 75, 35, 0.14);
+}
+
+/* ── Scrollbar Hide ── */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Section Container ── */
+.container-site {
+  max-width: var(--width-container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 5vw, 64px);
+  padding-right: clamp(16px, 5vw, 64px);
+}
+
+/* ── Route Detail Timeline ── */
+.timeline-line {
+  position: relative;
+}
+.timeline-line::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 32px;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #004b23, #c0c9be);
+}
+.day-dot {
+  width: 40px;
+  height: 40px;
+  background: #004b23;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 1;
+  position: relative;
+}
+.day-dot-highlight {
+  background: #56642b;
+}
+
+/* ── Section Card ── */
+.section-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 75, 35, 0.06);
+  padding: 24px;
+}

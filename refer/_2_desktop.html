@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eire Elite — 爱尔兰顶级旅行定制</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#003215",
+        "on-primary": "#ffffff",
+        "primary-container": "#004b23",
+        "on-primary-container": "#79bb87",
+        "secondary": "#56642b",
+        "secondary-container": "#d6e7a1",
+        "on-secondary-container": "#5a682f",
+        "tertiary": "#1c2c39",
+        "tertiary-container": "#324250",
+        "on-tertiary-container": "#9eaebf",
+        "surface": "#f8faf4",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#f2f4ee",
+        "surface-container": "#ecefe8",
+        "surface-container-high": "#e6e9e3",
+        "surface-container-highest": "#e1e3dd",
+        "surface-dim": "#d8dbd5",
+        "on-surface": "#191d19",
+        "on-surface-variant": "#404941",
+        "outline": "#707970",
+        "outline-variant": "#c0c9be",
+        "inverse-surface": "#2e312d",
+        "inverse-on-surface": "#eff2eb",
+        "inverse-primary": "#93d6a0",
+        "surface-tint": "#2a6a3f",
+        "error": "#ba1a1a",
+        "background": "#f8faf4",
+      },
+      fontFamily: {
+        serif: ["Noto Serif", "serif"],
+        sans: ["Plus Jakarta Sans", "sans-serif"],
+      },
+      borderRadius: {
+        DEFAULT: "0.5rem",
+        sm: "0.25rem",
+        md: "0.75rem",
+        lg: "1rem",
+        xl: "1.5rem",
+        "2xl": "2rem",
+        full: "9999px",
+      },
+      maxWidth: {
+        "container": "1280px",
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { font-family: "Plus Jakarta Sans", sans-serif; }
+  h1, h2, h3, .font-serif { font-family: "Noto Serif", serif; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+
+  /* Nav glassmorphism */
+  .nav-glass {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.4);
+  }
+
+  /* Hero floating photos */
+  .photo-float {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .photo-float:hover {
+    transform: scale(1.03) !important;
+    box-shadow: 0 24px 48px rgba(0,50,21,0.35) !important;
+  }
+
+  /* Card hover lift */
+  .card-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card-lift:hover {
+    transform: scale(1.02) translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,50,21,0.18);
+  }
+
+  /* TOP badge */
+  .top-badge {
+    background: #F5C842;
+    color: #1a1200;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 4px 9px;
+    border-radius: 4px;
+  }
+
+  /* Section gap */
+  .section-gap { margin-top: 120px; }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, #ffffff 0%, #93d6a0 60%, #aef2bb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Masonry grid */
+  .masonry-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 210px;
+    gap: 12px;
+  }
+  .masonry-tall { grid-row: span 2; }
+
+  /* Scroll hide */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #f8faf4; }
+  ::-webkit-scrollbar-thumb { background: #c0c9be; border-radius: 99px; }
+</style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+
+<!-- ═══════════════════════════════════════════════════
+  NAVIGATION
+═══════════════════════════════════════════════════ -->
+<nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-container mx-auto px-16 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+        <span class="text-on-primary text-xs font-serif font-bold leading-none">EE</span>
+      </div>
+      <span class="font-serif font-semibold text-primary text-lg tracking-tight">Eire Elite</span>
+    </a>
+    <!-- Nav links -->
+    <div class="flex items-center gap-8">
+      <a href="#routes" class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">精选路线</a>
+      <a href="#golf" class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">高尔夫</a>
+      <a href="#trust" class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">信任背书</a>
+      <a href="#planner" class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">定制行程</a>
+    </div>
+    <!-- CTA -->
+    <div class="flex items-center gap-3">
+      <a href="#" class="text-sm font-semibold text-primary hover:text-primary-container transition-colors">联系顾问</a>
+      <a href="#planner" class="bg-primary text-on-primary text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-primary-container transition-colors tracking-wide">开始规划</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════
+  HERO — Deep green bg, editorial left, photo collage right
+═══════════════════════════════════════════════════ -->
+<section class="bg-primary min-h-screen flex items-center pt-16 overflow-hidden relative">
+  <!-- Subtle texture overlay -->
+  <div class="absolute inset-0 opacity-[0.04]" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22><path d=%22M0 0h60v60H0z%22 fill=%22none%22/><path d=%22M30 0v60M0 30h60%22 stroke=%22%23fff%22 stroke-width=%220.5%22/></svg>');"></div>
+
+  <div class="max-w-container mx-auto px-16 w-full py-20 relative z-10">
+    <div class="grid grid-cols-12 gap-6 items-center">
+
+      <!-- LEFT — Copy -->
+      <div class="col-span-5 space-y-8">
+        <!-- Label -->
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-px bg-inverse-primary opacity-60"></div>
+          <span class="text-inverse-primary text-xs font-sans font-semibold tracking-[0.15em] uppercase opacity-80">Ireland · Scotland · Europe</span>
+        </div>
+
+        <!-- Headline -->
+        <div>
+          <h1 class="font-serif font-black leading-[1.1] tracking-tight">
+            <span class="block text-[72px] text-gradient">去一趟</span>
+            <span class="block text-[72px] text-gradient">真正的</span>
+            <span class="block text-[72px] text-on-primary opacity-90">爱尔兰</span>
+          </h1>
+          <p class="mt-6 text-[17px] leading-relaxed font-sans font-light" style="color: rgba(174,242,187,0.75); max-width: 380px;">
+            我们的团队就在爱尔兰本地，不是国内转手的中间商。<br/>
+            直营车队、直接预订、本地价格——<br/>
+            你节省的，不只是钱。
+          </p>
+        </div>
+
+        <!-- Stats row -->
+        <div class="flex items-center gap-6 pt-2">
+          <div class="text-center">
+            <div class="font-serif font-bold text-3xl text-on-primary">300<span class="text-inverse-primary text-xl">+</span></div>
+            <div class="text-xs font-sans font-medium mt-1" style="color:rgba(174,242,187,0.6); letter-spacing:0.05em;">高尔夫球场</div>
+          </div>
+          <div class="w-px h-10 bg-on-primary opacity-20"></div>
+          <div class="text-center">
+            <div class="font-serif font-bold text-3xl text-on-primary">15<span class="text-inverse-primary text-xl">年</span></div>
+            <div class="text-xs font-sans font-medium mt-1" style="color:rgba(174,242,187,0.6); letter-spacing:0.05em;">本地运营经验</div>
+          </div>
+          <div class="w-px h-10 bg-on-primary opacity-20"></div>
+          <div class="text-center">
+            <div class="font-serif font-bold text-3xl text-on-primary" style="color:#93d6a0;">大使馆</div>
+            <div class="text-xs font-sans font-medium mt-1" style="color:rgba(174,242,187,0.6); letter-spacing:0.05em;">官方接待车队</div>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="flex items-center gap-4 pt-2">
+          <a href="#routes" class="bg-on-primary text-primary font-sans font-semibold px-7 py-3.5 rounded-lg hover:bg-inverse-primary transition-all text-[15px] tracking-wide">
+            浏览精选路线
+          </a>
+          <a href="#planner" class="border border-on-primary border-opacity-30 text-on-primary font-sans font-medium px-7 py-3.5 rounded-lg hover:bg-on-primary hover:bg-opacity-10 transition-all text-[15px]">
+            定制我的行程 →
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT — Floating photo collage -->
+      <div class="col-span-7 relative" style="height: 580px;">
+
+        <!-- Large center photo -->
+        <div class="photo-float absolute rounded-2xl overflow-hidden shadow-2xl"
+             style="width: 340px; height: 440px; top: 40px; left: 120px; transform: rotate(1.5deg); box-shadow: 0 32px 64px rgba(0,20,10,0.5);">
+          <img src="https://picsum.photos/seed/cliffs-moher-ireland/680/880" alt="莫赫悬崖" class="w-full h-full object-cover" />
+          <div class="absolute bottom-0 left-0 right-0 p-4" style="background: linear-gradient(0deg, rgba(0,50,21,0.9) 0%, transparent 100%);">
+            <p class="text-on-primary text-sm font-sans font-semibold">莫赫悬崖</p>
+            <p class="text-on-primary text-xs font-sans opacity-70">Cliffs of Moher, Clare</p>
+          </div>
+        </div>
+
+        <!-- Top-right photo -->
+        <div class="photo-float absolute rounded-xl overflow-hidden shadow-xl"
+             style="width: 220px; height: 260px; top: 20px; right: 20px; transform: rotate(-2.5deg); box-shadow: 0 20px 40px rgba(0,20,10,0.45);">
+          <img src="https://picsum.photos/seed/trinity-college-dublin/440/520" alt="三一学院" class="w-full h-full object-cover" />
+          <div class="absolute bottom-0 left-0 right-0 p-3" style="background: linear-gradient(0deg, rgba(0,50,21,0.85) 0%, transparent 100%);">
+            <p class="text-on-primary text-xs font-sans font-semibold">都柏林三一学院</p>
+          </div>
+        </div>
+
+        <!-- Bottom-left photo -->
+        <div class="photo-float absolute rounded-xl overflow-hidden shadow-xl"
+             style="width: 240px; height: 200px; bottom: 0; left: 0; transform: rotate(-1.8deg); box-shadow: 0 16px 32px rgba(0,20,10,0.4);">
+          <img src="https://picsum.photos/seed/giant-causeway-antrim/480/400" alt="巨人堤道" class="w-full h-full object-cover" />
+          <div class="absolute bottom-0 left-0 right-0 p-3" style="background: linear-gradient(0deg, rgba(0,50,21,0.85) 0%, transparent 100%);">
+            <p class="text-on-primary text-xs font-sans font-semibold">巨人堤道 · 北爱尔兰</p>
+          </div>
+        </div>
+
+        <!-- Bottom-right photo -->
+        <div class="photo-float absolute rounded-xl overflow-hidden shadow-xl"
+             style="width: 190px; height: 220px; bottom: 20px; right: 30px; transform: rotate(2.2deg); box-shadow: 0 16px 32px rgba(0,20,10,0.4);">
+          <img src="https://picsum.photos/seed/galway-city-ireland/380/440" alt="戈尔韦" class="w-full h-full object-cover" />
+          <div class="absolute bottom-0 left-0 right-0 p-3" style="background: linear-gradient(0deg, rgba(0,50,21,0.85) 0%, transparent 100%);">
+            <p class="text-on-primary text-xs font-sans font-semibold">戈尔韦古城</p>
+          </div>
+        </div>
+
+        <!-- Floating label pill -->
+        <div class="absolute z-10 bg-on-primary rounded-full px-4 py-2 shadow-lg flex items-center gap-2"
+             style="top: 16px; left: 80px;">
+          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+          <span class="text-primary text-xs font-sans font-semibold">都柏林本地团队 · 顾问在线</span>
+        </div>
+
+        <!-- Review pill -->
+        <div class="absolute z-10 bg-on-primary rounded-xl px-4 py-3 shadow-lg"
+             style="bottom: 60px; left: 260px; max-width: 200px;">
+          <div class="flex items-center gap-1 mb-1">
+            <span class="text-yellow-400 text-sm">★★★★★</span>
+          </div>
+          <p class="text-on-surface text-xs font-sans leading-relaxed">"真的不一样，完全按照我们的节奏安排"</p>
+          <p class="text-on-surface-variant text-xs font-sans mt-1">— 王女士，上海</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom wave -->
+  <div class="absolute bottom-0 left-0 right-0 overflow-hidden" style="height: 60px;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" class="w-full h-full">
+      <path d="M0,60 C360,0 1080,0 1440,60 L1440,60 L0,60 Z" fill="#f8faf4"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+  WHY US — 3 differentiator cards
+═══════════════════════════════════════════════════ -->
+<section class="section-gap">
+  <div class="max-w-container mx-auto px-16">
+    <!-- Label -->
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-6 h-px bg-primary opacity-40"></div>
+      <span class="text-xs font-sans font-bold tracking-[0.12em] uppercase text-on-surface-variant">为什么选择我们</span>
+    </div>
+    <h2 class="font-serif font-bold text-[40px] leading-tight text-on-surface mb-12 max-w-xl">
+      我们和国内旅行社<br/>
+      <span class="text-primary">根本不一样</span>
+    </h2>
+
+    <div class="grid grid-cols-3 gap-6">
+      <!-- Card 1 -->
+      <div class="bg-surface-container rounded-2xl p-8 card-lift">
+        <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined text-on-primary text-2xl">shield_person</span>
+        </div>
+        <h3 class="font-serif font-semibold text-xl text-on-surface mb-3">大使馆级别接待</h3>
+        <p class="font-sans text-[15px] text-on-surface-variant leading-relaxed">
+          我们的车队长期承接中国驻爱尔兰大使馆、政府代表团的官方行程。同等标准，服务普通旅行者。
+        </p>
+        <div class="mt-6 flex items-center gap-2">
+          <span class="text-xs font-sans font-bold text-primary tracking-wide">查看案例</span>
+          <span class="material-symbols-outlined text-primary text-sm">arrow_forward</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-primary-container rounded-2xl p-8 card-lift">
+        <div class="w-12 h-12 bg-inverse-primary rounded-xl flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined text-primary text-2xl">route</span>
+        </div>
+        <h3 class="font-serif font-semibold text-xl text-on-primary mb-3">深度私人定制</h3>
+        <p class="font-sans text-[15px] text-on-primary-container leading-relaxed">
+          不卖标准团。每一位客人的行程都是单独规划。我们的顾问会提前深入了解你的偏好、节奏与期待。
+        </p>
+        <div class="mt-6 flex items-center gap-2">
+          <span class="text-xs font-sans font-bold text-inverse-primary tracking-wide">了解流程</span>
+          <span class="material-symbols-outlined text-inverse-primary text-sm">arrow_forward</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-surface-container rounded-2xl p-8 card-lift">
+        <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined text-on-primary text-2xl">home_pin</span>
+        </div>
+        <h3 class="font-serif font-semibold text-xl text-on-surface mb-3">本地直营，无中间商</h3>
+        <p class="font-sans text-[15px] text-on-surface-variant leading-relaxed">
+          我们的顾问就在都柏林。不经手国内代理，不二次加价。你联系的人，就是在爱尔兰本地接待你的人。
+        </p>
+        <div class="mt-6 flex items-center gap-2">
+          <span class="text-xs font-sans font-bold text-primary tracking-wide">认识我们的团队</span>
+          <span class="material-symbols-outlined text-primary text-sm">arrow_forward</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+  FEATURED ROUTES — Editorial card layout
+═══════════════════════════════════════════════════ -->
+<section id="routes" class="section-gap">
+  <div class="max-w-container mx-auto px-16">
+
+    <!-- Header -->
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-6 h-px bg-primary opacity-40"></div>
+          <span class="text-xs font-sans font-bold tracking-[0.12em] uppercase text-on-surface-variant">精选路线</span>
+        </div>
+        <h2 class="font-serif font-bold text-[40px] leading-tight text-on-surface">
+          经过千人验证的<br/>
+          <span class="text-primary">最佳爱尔兰路线</span>
+        </h2>
+      </div>
+      <a href="#" class="flex items-center gap-2 text-primary font-sans font-semibold text-sm pb-2 hover:opacity-70 transition-opacity">
+        查看全部路线
+        <span class="material-symbols-outlined text-base">arrow_forward</span>
+      </a>
+    </div>
+
+    <!-- Top row: 1 large + 2 stacked -->
+    <div class="grid grid-cols-12 gap-5 mb-5">
+
+      <!-- Large featured card -->
+      <div class="col-span-6 relative rounded-2xl overflow-hidden card-lift cursor-pointer group" style="height: 480px;">
+        <img src="https://picsum.photos/seed/wild-atlantic-way-ireland/800/960" alt="爱尔兰西海岸" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.92) 0%, rgba(0,30,15,0.2) 55%, transparent 100%);"></div>
+
+        <!-- TOP badge -->
+        <div class="absolute top-5 left-5">
+          <span class="top-badge">TOP 01</span>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 p-7">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-inverse-primary text-xs font-sans font-semibold tracking-wide">爱尔兰精华</span>
+            <span class="w-1 h-1 rounded-full bg-inverse-primary opacity-60"></span>
+            <span class="text-on-primary text-xs font-sans opacity-60">7天6晚</span>
+          </div>
+          <h3 class="font-serif font-bold text-2xl text-on-primary leading-snug mb-3">
+            西海岸狂野大西洋之路<br/>
+            <span class="font-normal text-xl opacity-80">莫赫悬崖 · 戈尔韦 · 科内马拉</span>
+          </h3>
+          <p class="font-sans text-sm text-on-primary opacity-70 leading-relaxed mb-4">
+            沿着爱尔兰西海岸，驾车穿越令人屏息的悬崖绝景与碧绿草甸。这是爱尔兰最壮观的一面。
+          </p>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-sans text-xs text-on-primary opacity-60">参考价格</span>
+              <span class="font-serif font-bold text-xl text-on-primary ml-2">¥12,800<span class="text-sm font-sans font-normal opacity-70">/人起</span></span>
+            </div>
+            <div class="bg-on-primary text-primary text-sm font-sans font-semibold px-5 py-2 rounded-lg hover:bg-inverse-primary transition-colors">
+              查看详情 →
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: 2 stacked -->
+      <div class="col-span-6 grid grid-rows-2 gap-5">
+
+        <!-- Card 2 -->
+        <div class="relative rounded-2xl overflow-hidden card-lift cursor-pointer group">
+          <img src="https://picsum.photos/seed/dublin-city-night/800/400" alt="都柏林" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.88) 0%, rgba(0,30,15,0.1) 60%, transparent 100%);"></div>
+          <div class="absolute top-4 left-4"><span class="top-badge">TOP 02</span></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-inverse-primary text-xs font-sans font-semibold">都柏林深度</span>
+              <span class="text-on-primary text-xs font-sans opacity-50">·</span>
+              <span class="text-on-primary text-xs font-sans opacity-60">4天3晚</span>
+            </div>
+            <h3 class="font-serif font-bold text-lg text-on-primary">都柏林城市深度体验</h3>
+            <p class="font-sans text-sm text-on-primary opacity-65 mt-1">三一学院 · 圣殿酒吧街 · 健力士啤酒博物馆 · 菲尼克斯公园</p>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-serif font-semibold text-base text-on-primary">¥6,500<span class="text-xs font-sans font-normal opacity-60">/人起</span></span>
+              <span class="text-inverse-primary text-xs font-sans font-medium">查看详情 →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="relative rounded-2xl overflow-hidden card-lift cursor-pointer group">
+          <img src="https://picsum.photos/seed/ireland-ring-kerry/800/400" alt="环岛路线" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.88) 0%, rgba(0,30,15,0.1) 60%, transparent 100%);"></div>
+          <div class="absolute top-4 left-4"><span class="top-badge">TOP 03</span></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-inverse-primary text-xs font-sans font-semibold">全岛环游</span>
+              <span class="text-on-primary text-xs font-sans opacity-50">·</span>
+              <span class="text-on-primary text-xs font-sans opacity-60">10天9晚</span>
+            </div>
+            <h3 class="font-serif font-bold text-lg text-on-primary">爱尔兰完整环岛大环线</h3>
+            <p class="font-sans text-sm text-on-primary opacity-65 mt-1">从都柏林出发，北上南下，一次走遍全岛最精华</p>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-serif font-semibold text-base text-on-primary">¥18,500<span class="text-xs font-sans font-normal opacity-60">/人起</span></span>
+              <span class="text-inverse-primary text-xs font-sans font-medium">查看详情 →</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom row: 4 horizontal cards -->
+    <div class="grid grid-cols-4 gap-5">
+
+      <!-- Card 4 -->
+      <div class="relative rounded-2xl overflow-hidden card-lift cursor-pointer group" style="height: 260px;">
+        <img src="https://picsum.photos/seed/causeway-coast-northern-ireland/400/520" alt="北爱尔兰" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.9) 0%, transparent 65%);"></div>
+        <div class="absolute top-4 left-4"><span class="top-badge">TOP 04</span></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+          <span class="text-inverse-primary text-xs font-sans font-semibold">5天4晚</span>
+          <h3 class="font-serif font-semibold text-base text-on-primary mt-1">北爱尔兰探秘</h3>
+          <p class="font-sans text-xs text-on-primary opacity-65 mt-1 leading-relaxed">巨人堤道 · 卡里克绳桥 · 黑暗树篱</p>
+          <div class="flex justify-between items-center mt-3">
+            <span class="font-serif font-semibold text-sm text-on-primary">¥9,200/人起</span>
+            <span class="text-inverse-primary text-xs font-sans">详情 →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="relative rounded-2xl overflow-hidden card-lift cursor-pointer group" style="height: 260px;">
+        <img src="https://picsum.photos/seed/cashel-rock-tipperary/400/520" alt="卡舍尔" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.9) 0%, transparent 65%);"></div>
+        <div class="absolute top-4 left-4"><span class="top-badge">TOP 05</span></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+          <span class="text-inverse-primary text-xs font-sans font-semibold">8天7晚</span>
+          <h3 class="font-serif font-semibold text-base text-on-primary mt-1">城堡·威士忌·美食</h3>
+          <p class="font-sans text-xs text-on-primary opacity-65 mt-1 leading-relaxed">卡舍尔岩 · 布拉尼 · 米多顿酒厂</p>
+          <div class="flex justify-between items-center mt-3">
+            <span class="font-serif font-semibold text-sm text-on-primary">¥14,200/人起</span>
+            <span class="text-inverse-primary text-xs font-sans">详情 →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 — Golf teaser -->
+      <div class="relative rounded-2xl overflow-hidden card-lift cursor-pointer group" style="height: 260px;">
+        <img src="https://picsum.photos/seed/ireland-golf-course-green/400/520" alt="高尔夫" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.9) 0%, transparent 65%);"></div>
+        <div class="absolute top-4 left-4"><span class="top-badge">TOP 06</span></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+          <span class="text-inverse-primary text-xs font-sans font-semibold">7天6晚</span>
+          <h3 class="font-serif font-semibold text-base text-on-primary mt-1">高尔夫球场巡礼</h3>
+          <p class="font-sans text-xs text-on-primary opacity-65 mt-1 leading-relaxed">皇家波特什 · 老球场 · 巴利布尼恩</p>
+          <div class="flex justify-between items-center mt-3">
+            <span class="font-serif font-semibold text-sm text-on-primary">¥22,000/人起</span>
+            <span class="text-inverse-primary text-xs font-sans">详情 →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="relative rounded-2xl overflow-hidden card-lift cursor-pointer group" style="height: 260px;">
+        <img src="https://picsum.photos/seed/killary-harbour-connemara/400/520" alt="科内马拉" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.9) 0%, transparent 65%);"></div>
+        <div class="absolute top-4 left-4"><span class="top-badge">TOP 07</span></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+          <span class="text-inverse-primary text-xs font-sans font-semibold">6天5晚</span>
+          <h3 class="font-serif font-semibold text-base text-on-primary mt-1">科内马拉私家秘境</h3>
+          <p class="font-sans text-xs text-on-primary opacity-65 mt-1 leading-relaxed">基拉里峡湾 · 克罗帕特里克山 · 蕙湖</p>
+          <div class="flex justify-between items-center mt-3">
+            <span class="font-serif font-semibold text-sm text-on-primary">¥11,500/人起</span>
+            <span class="text-inverse-primary text-xs font-sans">详情 →</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+  SAMPLE ITINERARY — Day by day timeline (路线参考截图5 style)
+═══════════════════════════════════════════════════ -->
+<section class="section-gap">
+  <div class="max-w-container mx-auto px-16">
+    <div class="grid grid-cols-12 gap-10 items-start">
+
+      <!-- Left: intro -->
+      <div class="col-span-4 sticky top-28">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-6 h-px bg-primary opacity-40"></div>
+          <span class="text-xs font-sans font-bold tracking-[0.12em] uppercase text-on-surface-variant">行程示例</span>
+        </div>
+        <h2 class="font-serif font-bold text-[34px] leading-tight text-on-surface mb-4">
+          爱尔兰西海岸<br/>
+          <span class="text-primary">7天精华路线</span>
+        </h2>
+        <p class="font-sans text-[15px] text-on-surface-variant leading-relaxed mb-6">
+          3大人 + 1小孩 · 出发日期灵活 · 含接机、全程专车、精选酒店
+        </p>
+
+        <!-- Info grid -->
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <div class="bg-surface-container rounded-xl p-4">
+            <span class="material-symbols-outlined text-primary text-xl">flight_takeoff</span>
+            <div class="text-xs font-sans text-on-surface-variant mt-1">出发城市</div>
+            <div class="text-sm font-sans font-semibold text-on-surface">上海 PVG</div>
+          </div>
+          <div class="bg-surface-container rounded-xl p-4">
+            <span class="material-symbols-outlined text-primary text-xl">hotel</span>
+            <div class="text-xs font-sans text-on-surface-variant mt-1">住宿标准</div>
+            <div class="text-sm font-sans font-semibold text-on-surface">4–5星精选</div>
+          </div>
+          <div class="bg-surface-container rounded-xl p-4">
+            <span class="material-symbols-outlined text-primary text-xl">group</span>
+            <div class="text-xs font-sans text-on-surface-variant mt-1">人数</div>
+            <div class="text-sm font-sans font-semibold text-on-surface">3大1小</div>
+          </div>
+          <div class="bg-surface-container rounded-xl p-4">
+            <span class="material-symbols-outlined text-primary text-xl">payments</span>
+            <div class="text-xs font-sans text-on-surface-variant mt-1">参考预算</div>
+            <div class="text-sm font-sans font-semibold text-on-surface">¥12,800/人</div>
+          </div>
+        </div>
+
+        <a href="#planner" class="block w-full bg-primary text-on-primary text-center font-sans font-semibold py-3.5 rounded-xl hover:bg-primary-container transition-colors text-[15px]">
+          定制相似行程
+        </a>
+      </div>
+
+      <!-- Right: timeline -->
+      <div class="col-span-8">
+        <div class="relative">
+          <!-- Vertical line -->
+          <div class="absolute left-6 top-0 bottom-0 w-px bg-outline-variant"></div>
+
+          <!-- Day 1 -->
+          <div class="relative pl-16 pb-8">
+            <div class="absolute left-[17px] top-1 w-5 h-5 rounded-full bg-primary border-2 border-on-primary shadow-md flex items-center justify-center">
+              <div class="w-2 h-2 rounded-full bg-inverse-primary"></div>
+            </div>
+            <div class="bg-surface-container-low rounded-2xl p-5">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="bg-primary text-on-primary text-xs font-sans font-bold px-3 py-1 rounded-full">DAY 1</span>
+                <h4 class="font-sans font-semibold text-on-surface">上海出发 → 都柏林抵达</h4>
+              </div>
+              <div class="flex gap-3 mb-3">
+                <div class="flex items-center gap-1.5 text-xs font-sans text-on-surface-variant">
+                  <span class="material-symbols-outlined text-base">flight</span>上海 PVG 出发，约12小时抵达都柏林
+                </div>
+              </div>
+              <div class="bg-surface-container rounded-xl p-3 flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary text-xl mt-0.5">hotel</span>
+                <div>
+                  <div class="text-sm font-sans font-semibold text-on-surface">The Westbury Hotel Dublin ★★★★★</div>
+                  <div class="text-xs font-sans text-on-surface-variant mt-0.5">都柏林市中心 · 步行至格拉夫顿街</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day 2 -->
+          <div class="relative pl-16 pb-8">
+            <div class="absolute left-[17px] top-1 w-5 h-5 rounded-full bg-primary border-2 border-on-primary shadow-md flex items-center justify-center">
+              <div class="w-2 h-2 rounded-full bg-inverse-primary"></div>
+            </div>
+            <div class="bg-surface-container-low rounded-2xl p-5">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="bg-primary text-on-primary text-xs font-sans font-bold px-3 py-1 rounded-full">DAY 2</span>
+                <h4 class="font-sans font-semibold text-on-surface">都柏林深度游</h4>
+              </div>
+              <div class="grid grid-cols-2 gap-2 mb-3">
+                <div class="bg-surface-container rounded-lg p-2.5 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">schedule</span>
+                  <span class="text-xs font-sans text-on-surface">09:00 三一学院·长厅图书馆</span>
+                </div>
+                <div class="bg-surface-container rounded-lg p-2.5 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">schedule</span>
+                  <span class="text-xs font-sans text-on-surface">11:30 圣帕特里克大教堂</span>
+                </div>
+                <div class="bg-surface-container rounded-lg p-2.5 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">restaurant</span>
+                  <span class="text-xs font-sans text-on-surface">13:00 Ely Bar & Brasserie 午餐</span>
+                </div>
+                <div class="bg-surface-container rounded-lg p-2.5 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">schedule</span>
+                  <span class="text-xs font-sans text-on-surface">15:00 健力士储藏库博物馆</span>
+                </div>
+              </div>
+              <div class="bg-surface-container rounded-xl p-3 flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary text-xl mt-0.5">hotel</span>
+                <div>
+                  <div class="text-sm font-sans font-semibold text-on-surface">The Westbury Hotel Dublin ★★★★★</div>
+                  <div class="text-xs font-sans text-on-surface-variant mt-0.5">连住第2晚</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day 3 -->
+          <div class="relative pl-16 pb-8">
+            <div class="absolute left-[17px] top-1 w-5 h-5 rounded-full bg-secondary border-2 border-on-primary shadow-md flex items-center justify-center">
+              <div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+            </div>
+            <div class="bg-surface-container-low rounded-2xl p-5">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="bg-secondary text-on-primary text-xs font-sans font-bold px-3 py-1 rounded-full">DAY 3</span>
+                <h4 class="font-sans font-semibold text-on-surface">都柏林 → 戈尔韦（途经基拉尼）</h4>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-sans text-on-surface-variant mb-3">
+                <span class="material-symbols-outlined text-base">directions_car</span>
+                专车驾驶约3小时，沿途停靠卡舍尔岩城堡
+              </div>
+              <div class="grid grid-cols-2 gap-2 mb-3">
+                <div class="bg-surface-container rounded-lg p-2.5 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary text-base">photo_camera</span>
+                  <span class="text-xs font-sans text-on-surface">卡舍尔岩城堡停留1.5h</span>
+                </div>
+                <div class="bg-surface-container rounded-lg p-2.5 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary text-base">local_activity</span>
+                  <span class="text-xs font-sans text-on-surface">抵达戈尔韦古城漫步</span>
+                </div>
+              </div>
+              <div class="bg-surface-container rounded-xl p-3 flex items-start gap-3">
+                <span class="material-symbols-outlined text-secondary text-xl mt-0.5">hotel</span>
+                <div>
+                  <div class="text-sm font-sans font-semibold text-on-surface">The House Hotel Galway ★★★★</div>
+                  <div class="text-xs font-sans text-on-surface-variant mt-0.5">位于戈尔韦市中心拉丁区</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day 4 -->
+          <div class="relative pl-16 pb-8">
+            <div class="absolute left-[17px] top-1 w-5 h-5 rounded-full bg-primary border-2 border-on-primary shadow-md flex items-center justify-center">
+              <div class="w-2 h-2 rounded-full bg-inverse-primary"></div>
+            </div>
+            <div class="bg-surface-container-low rounded-2xl p-5">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="bg-primary text-on-primary text-xs font-sans font-bold px-3 py-1 rounded-full">DAY 4</span>
+                <h4 class="font-sans font-semibold text-on-surface">莫赫悬崖 · 全天精华</h4>
+              </div>
+              <div class="relative rounded-xl overflow-hidden mb-3" style="height: 140px;">
+                <img src="https://picsum.photos/seed/cliffs-moher-sunset/800/280" alt="莫赫悬崖" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="bg-on-primary bg-opacity-90 text-primary text-xs font-sans font-bold px-4 py-1.5 rounded-full">今日亮点 · 行程最佳拍照点</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 mb-3">
+                <div class="bg-surface-container rounded-lg p-2.5 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">schedule</span>
+                  <span class="text-xs font-sans text-on-surface">08:30 提前入园，避开人群</span>
+                </div>
+                <div class="bg-surface-container rounded-lg p-2.5 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">hiking</span>
+                  <span class="text-xs font-sans text-on-surface">沿崖步道徒步约2公里</span>
+                </div>
+                <div class="bg-surface-container rounded-lg p-2.5 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">restaurant</span>
+                  <span class="text-xs font-sans text-on-surface">午餐：Doolin村 海鲜</span>
+                </div>
+                <div class="bg-surface-container rounded-lg p-2.5 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-base">music_note</span>
+                  <span class="text-xs font-sans text-on-surface">晚间：爱尔兰传统音乐酒吧</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Days 5-7 compressed -->
+          <div class="relative pl-16 pb-8">
+            <div class="absolute left-[17px] top-1 w-5 h-5 rounded-full bg-outline-variant border-2 border-on-primary shadow-sm flex items-center justify-center">
+            </div>
+            <div class="border border-outline-variant rounded-2xl p-5 border-dashed">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="flex gap-2">
+                  <span class="bg-surface-container text-on-surface-variant text-xs font-sans font-bold px-3 py-1 rounded-full">DAY 5</span>
+                  <span class="bg-surface-container text-on-surface-variant text-xs font-sans font-bold px-3 py-1 rounded-full">DAY 6</span>
+                  <span class="bg-surface-container text-on-surface-variant text-xs font-sans font-bold px-3 py-1 rounded-full">DAY 7</span>
+                </div>
+                <h4 class="font-sans font-semibold text-on-surface-variant text-sm">科内马拉 → 克利夫登 → 返回都柏林 → 回国</h4>
+              </div>
+              <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+                科内马拉国家公园徒步 · 克利夫登海滨小镇 · 返回都柏林午餐采购 · 傍晚航班返程
+              </p>
+              <a href="#" class="inline-flex items-center gap-1.5 mt-3 text-primary text-sm font-sans font-semibold">
+                查看完整7天详情
+                <span class="material-symbols-outlined text-base">chevron_right</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+  TOP ATTRACTIONS — Masonry grid
+═══════════════════════════════════════════════════ -->
+<section class="section-gap">
+  <div class="max-w-container mx-auto px-16">
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-6 h-px bg-primary opacity-40"></div>
+          <span class="text-xs font-sans font-bold tracking-[0.12em] uppercase text-on-surface-variant">必游景点</span>
+        </div>
+        <h2 class="font-serif font-bold text-[40px] leading-tight text-on-surface">
+          爱尔兰 <span class="text-primary">TOP 景点</span><br/>
+          <span class="font-normal text-2xl text-on-surface-variant">每一处都值得专程而来</span>
+        </h2>
+      </div>
+    </div>
+
+    <div class="masonry-grid">
+
+      <!-- Item 1 — tall -->
+      <div class="masonry-tall relative rounded-2xl overflow-hidden card-lift cursor-pointer group">
+        <img src="https://picsum.photos/seed/cliffs-moher-vertical/400/880" alt="莫赫悬崖" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.9) 0%, transparent 55%);"></div>
+        <div class="absolute top-4 left-4"><span class="top-badge">TOP 01</span></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+          <h4 class="font-serif font-semibold text-base text-on-primary">莫赫悬崖</h4>
+          <p class="text-xs font-sans text-on-primary opacity-65 mt-0.5">County Clare</p>
+          <p class="text-xs font-sans text-on-primary opacity-55 mt-1 leading-relaxed">爱尔兰最壮观的自然奇景，绵延8公里、高达214米</p>
+        </div>
+      </div>
+
+      <!-- Item 2 — normal -->
+      <div class="relative rounded-2xl overflow-hidden card-lift cursor-pointer group">
+        <img src="https://picsum.photos/seed/trinity-library-books/400/420" alt="三一学院" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.85) 0%, transparent 55%);"></div>
+        <div class="absolute top-4 left-4"><span class="top-badge">TOP 02</span></div>
+        <div class="absolute bottom-0 left-0 right-0 p-3">
+          <h4 class="font-serif font-semibold text-sm text-on-primary">三一学院图书馆</h4>
+          <p class="text-xs font-sans text-on-primary opacity-60 mt-0.5">Dublin · 凯尔斯之书</p>
+        </div>
+      </div>
+
+      <!-- Item 3 — tall -->
+      <div class="masonry-tall relative rounded-2xl overflow-hidden card-lift cursor-pointer group">
+        <img src="https://picsum.photos/seed/giant-causeway-vertical/400/880" alt="巨人堤道" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.9) 0%, transparent 55%);"></div>
+        <div class="absolute top-4 left-4"><span class="top-badge">TOP 03</span></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+          <h4 class="font-serif font-semibold text-base text-on-primary">巨人堤道</h4>
+          <p class="text-xs font-sans text-on-primary opacity-65 mt-0.5">County Antrim · UNESCO遗产</p>
+          <p class="text-xs font-sans text-on-primary opacity-55 mt-1 leading-relaxed">40,000根玄武岩六边形石柱，传说中的巨人之路</p>
+        </div>
+      </div>
+
+      <!-- Item 4 — normal -->
+      <div class="relative rounded-2xl overflow-hidden card-lift cursor-pointer group">
+        <img src="https://picsum.photos/seed/galway-street-ireland/400/420" alt="戈尔韦" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.85) 0%, transparent 55%);"></div>
+        <div class="absolute top-4 left-4"><span class="top-badge">TOP 04</span></div>
+        <div class="absolute bottom-0 left-0 right-0 p-3">
+          <h4 class="font-serif font-semibold text-sm text-on-primary">戈尔韦古城</h4>
+          <p class="text-xs font-sans text-on-primary opacity-60 mt-0.5">Galway · 爱尔兰文化之都</p>
+        </div>
+      </div>
+
+      <!-- Item 5 — normal -->
+      <div class="relative rounded-2xl overflow-hidden card-lift cursor-pointer group">
+        <img src="https://picsum.photos/seed/killarney-national-park/400/420" alt="基拉尼" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.85) 0%, transparent 55%);"></div>
+        <div class="absolute top-4 left-4"><span class="top-badge">TOP 05</span></div>
+        <div class="absolute bottom-0 left-0 right-0 p-3">
+          <h4 class="font-serif font-semibold text-sm text-on-primary">基拉尼国家公园</h4>
+          <p class="text-xs font-sans text-on-primary opacity-60 mt-0.5">Kerry · 爱尔兰最美湖区</p>
+        </div>
+      </div>
+
+      <!-- Item 6 — normal -->
+      <div class="relative rounded-2xl overflow-hidden card-lift cursor-pointer group">
+        <img src="https://picsum.photos/seed/rock-of-cashel/400/420" alt="卡舍尔岩" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.85) 0%, transparent 55%);"></div>
+        <div class="absolute top-4 left-4"><span class="top-badge">TOP 06</span></div>
+        <div class="absolute bottom-0 left-0 right-0 p-3">
+          <h4 class="font-serif font-semibold text-sm text-on-primary">卡舍尔岩城堡</h4>
+          <p class="text-xs font-sans text-on-primary opacity-60 mt-0.5">Tipperary · 千年王室遗址</p>
+        </div>
+      </div>
+
+      <!-- Item 7 — tall -->
+      <div class="masonry-tall relative rounded-2xl overflow-hidden card-lift cursor-pointer group">
+        <img src="https://picsum.photos/seed/blarney-castle-ireland/400/880" alt="布拉尼城堡" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,30,15,0.9) 0%, transparent 55%);"></div>
+        <div class="absolute top-4 left-4"><span class="top-badge">TOP 07</span></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+          <h4 class="font-serif font-semibold text-base text-on-primary">布拉尼城堡</h4>
+          <p class="text-xs font-sans text-on-primary opacity-65 mt-0.5">Cork · 口才之石</p>
+          <p class="text-xs font-sans text-on-primary opacity-55 mt-1 leading-relaxed">亲吻布拉尼石，传说能获得"天赐口才"的神奇力量</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+  EXTENDED DESTINATIONS — Dark green section
+═══════════════════════════════════════════════════ -->
+<section class="section-gap">
+  <div class="max-w-container mx-auto px-16">
+    <div class="bg-primary rounded-3xl overflow-hidden p-12">
+
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-6 h-px bg-inverse-primary opacity-60"></div>
+            <span class="text-xs font-sans font-bold tracking-[0.12em] uppercase text-inverse-primary opacity-70">拓展目的地</span>
+          </div>
+          <h2 class="font-serif font-bold text-[38px] leading-tight text-on-primary">
+            以爱尔兰为起点，<br/>
+            <span style="color: #93d6a0;">探索整个北欧岛国世界</span>
+          </h2>
+          <p class="mt-3 font-sans text-[15px] text-on-primary opacity-60 max-w-md leading-relaxed">
+            爱尔兰绝佳地理位置，可轻松延伸至英格兰、苏格兰，甚至冰岛与法国。一次出行，多国体验。
+          </p>
+        </div>
+        <a href="#" class="border border-on-primary border-opacity-25 text-on-primary text-sm font-sans font-medium px-5 py-2.5 rounded-xl hover:bg-on-primary hover:bg-opacity-10 transition-colors flex items-center gap-2">
+          查看跨国路线
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-4 gap-4">
+
+        <!-- Combo 1 -->
+        <div class="bg-primary-container rounded-2xl overflow-hidden card-lift cursor-pointer group">
+          <div class="relative overflow-hidden" style="height: 180px;">
+            <img src="https://picsum.photos/seed/london-tower-bridge-england/400/360" alt="英格兰" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-primary opacity-30"></div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-inverse-primary text-xs font-sans font-bold">🇮🇪 + 🇬🇧</span>
+              <span class="text-on-primary text-xs font-sans opacity-50">12天</span>
+            </div>
+            <h4 class="font-serif font-semibold text-base text-on-primary">爱尔兰 + 英格兰</h4>
+            <p class="font-sans text-xs text-on-primary-container mt-1.5 leading-relaxed">都柏林 · 伦敦 · 科茨沃尔德 · 巴斯</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-serif font-bold text-sm text-on-primary">¥21,500/人起</span>
+              <span class="text-inverse-primary text-xs font-sans">详情 →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combo 2 -->
+        <div class="bg-primary-container rounded-2xl overflow-hidden card-lift cursor-pointer group">
+          <div class="relative overflow-hidden" style="height: 180px;">
+            <img src="https://picsum.photos/seed/edinburgh-castle-scotland/400/360" alt="苏格兰" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-primary opacity-30"></div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-inverse-primary text-xs font-sans font-bold">🇮🇪 + 🏴󠁧󠁢󠁳󠁣󠁴󠁿</span>
+              <span class="text-on-primary text-xs font-sans opacity-50">11天</span>
+            </div>
+            <h4 class="font-serif font-semibold text-base text-on-primary">爱尔兰 + 苏格兰</h4>
+            <p class="font-sans text-xs text-on-primary-container mt-1.5 leading-relaxed">都柏林 · 爱丁堡 · 高地 · 斯凯岛</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-serif font-bold text-sm text-on-primary">¥19,800/人起</span>
+              <span class="text-inverse-primary text-xs font-sans">详情 →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combo 3 -->
+        <div class="bg-primary-container rounded-2xl overflow-hidden card-lift cursor-pointer group">
+          <div class="relative overflow-hidden" style="height: 180px;">
+            <img src="https://picsum.photos/seed/iceland-northern-lights/400/360" alt="冰岛" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-primary opacity-30"></div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-inverse-primary text-xs font-sans font-bold">🇮🇪 + 🇮🇸</span>
+              <span class="text-on-primary text-xs font-sans opacity-50">13天</span>
+            </div>
+            <h4 class="font-serif font-semibold text-base text-on-primary">爱尔兰 + 冰岛</h4>
+            <p class="font-sans text-xs text-on-primary-container mt-1.5 leading-relaxed">都柏林 · 雷克雅未克 · 极光 · 蓝湖</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-serif font-bold text-sm text-on-primary">¥26,000/人起</span>
+              <span class="text-inverse-primary text-xs font-sans">详情 →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combo 4 -->
+        <div class="bg-primary-container rounded-2xl overflow-hidden card-lift cursor-pointer group">
+          <div class="relative overflow-hidden" style="height: 180px;">
+            <img src="https://picsum.photos/seed/paris-eiffel-tower-france/400/360" alt="法国" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-primary opacity-30"></div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-inverse-primary text-xs font-sans font-bold">🇮🇪 + 🇫🇷</span>
+              <span class="text-on-primary text-xs font-sans opacity-50">12天</span>
+            </div>
+            <h4 class="font-serif font-semibold text-base text-on-primary">爱尔兰 + 法国</h4>
+            <p class="font-sans text-xs text-on-primary-container mt-1.5 leading-relaxed">都柏林 · 巴黎 · 卢瓦尔河谷 · 诺曼底</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-serif font-bold text-sm text-on-primary">¥22,800/人起</span>
+              <span class="text-inverse-primary text-xs font-sans">详情 →</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+  GOLF — Full-width banner
+═══════════════════════════════════════════════════ -->
+<section id="golf" class="section-gap">
+  <div class="max-w-container mx-auto px-16">
+    <div class="relative rounded-3xl overflow-hidden" style="height: 500px;">
+      <img src="https://picsum.photos/seed/ireland-golf-aerial-ocean/1280/1000" alt="爱尔兰高尔夫" class="w-full h-full object-cover" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,30,15,0.92) 0%, rgba(0,30,15,0.6) 50%, rgba(0,30,15,0.1) 100%);"></div>
+
+      <div class="absolute inset-0 flex items-center">
+        <div class="px-14 max-w-xl">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="top-badge">TOP 专属</span>
+            <span class="text-inverse-primary text-xs font-sans font-semibold tracking-wide opacity-80">GOLF COLLECTION</span>
+          </div>
+          <h2 class="font-serif font-bold text-[44px] text-on-primary leading-tight mb-4">
+            在世界级赛道上<br/>
+            <span style="color: #93d6a0;">挥出最美的一杆</span>
+          </h2>
+          <p class="font-sans text-[15px] text-on-primary opacity-70 leading-relaxed mb-8">
+            爱尔兰拥有全球密度最高的顶级高尔夫球场。我们与300余家球场建立深度合作，为您安排提前开球时间、球童接待和专属传奇之旅。
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="text-center mr-2">
+              <div class="font-serif font-bold text-3xl text-on-primary">300<span class="text-inverse-primary">+</span></div>
+              <div class="text-xs font-sans opacity-60 text-on-primary mt-0.5">合作球场</div>
+            </div>
+            <div class="w-px h-10 bg-on-primary opacity-20"></div>
+            <div class="text-center">
+              <div class="font-serif font-bold text-3xl text-on-primary">7</div>
+              <div class="text-xs font-sans opacity-60 text-on-primary mt-0.5">顶级路线</div>
+            </div>
+            <div class="w-px h-10 bg-on-primary opacity-20"></div>
+            <div class="text-center">
+              <div class="font-serif font-bold text-3xl text-on-primary">TOP</div>
+              <div class="text-xs font-sans opacity-60 text-on-primary mt-0.5">全球球场排名</div>
+            </div>
+          </div>
+          <a href="/golf" class="inline-flex items-center gap-2 mt-8 bg-on-primary text-primary font-sans font-semibold px-7 py-3.5 rounded-xl hover:bg-inverse-primary transition-colors text-[15px]">
+            探索高尔夫专区
+            <span class="material-symbols-outlined text-base">golf_course</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+  TRUST — Cases and credentials
+═══════════════════════════════════════════════════ -->
+<section id="trust" class="section-gap">
+  <div class="max-w-container mx-auto px-16">
+
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-6 h-px bg-primary opacity-40"></div>
+          <span class="text-xs font-sans font-bold tracking-[0.12em] uppercase text-on-surface-variant">信任背书</span>
+        </div>
+        <h2 class="font-serif font-bold text-[40px] leading-tight text-on-surface">
+          服务过最挑剔的客人，<br/>
+          <span class="text-primary">才能真正懂你</span>
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-12 gap-6">
+
+      <!-- Case cards -->
+      <div class="col-span-7 grid grid-cols-3 gap-4">
+
+        <!-- Case 1 -->
+        <div class="bg-surface-container rounded-2xl p-5 flex flex-col card-lift">
+          <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined text-on-primary text-xl">assured_workload</span>
+          </div>
+          <div class="text-xs font-sans font-bold text-primary tracking-wide uppercase mb-2">大使馆接待</div>
+          <h4 class="font-serif font-semibold text-base text-on-surface mb-2">中国驻爱尔兰大使馆官方行程</h4>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed flex-1">
+            多次为使馆外交代表团提供专属车队服务，包含机场礼宾、全程护送及晚宴接待。
+          </p>
+          <div class="mt-4 h-px bg-outline-variant"></div>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-green-500"></span>
+            <span class="text-xs font-sans text-on-surface-variant">持续合作中</span>
+          </div>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="bg-surface-container rounded-2xl p-5 flex flex-col card-lift">
+          <div class="w-10 h-10 bg-secondary rounded-xl flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined text-on-primary text-xl">apartment</span>
+          </div>
+          <div class="text-xs font-sans font-bold text-secondary tracking-wide uppercase mb-2">政府代表团</div>
+          <h4 class="font-serif font-semibold text-base text-on-surface mb-2">国内省级政府考察团</h4>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed flex-1">
+            为多个省市政府代表团安排爱尔兰农业、教育、科技领域的深度考察行程。
+          </p>
+          <div class="mt-4 h-px bg-outline-variant"></div>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+            <span class="text-xs font-sans text-on-surface-variant">多次复访</span>
+          </div>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="bg-surface-container rounded-2xl p-5 flex flex-col card-lift">
+          <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined text-on-primary text-xl">family_restroom</span>
+          </div>
+          <div class="text-xs font-sans font-bold text-primary tracking-wide uppercase mb-2">高端家庭游</div>
+          <h4 class="font-serif font-semibold text-base text-on-surface mb-2">家庭深度定制，三代同行</h4>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed flex-1">
+            老人、孩子、年轻父母各得其乐。从节奏安排到饮食偏好，每一个细节都为家庭旅行者优化。
+          </p>
+          <div class="mt-4 h-px bg-outline-variant"></div>
+          <div class="mt-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+            <span class="text-xs font-sans text-on-surface-variant">★★★★★ 满意</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Fleet photo + features -->
+      <div class="col-span-5 space-y-4">
+        <div class="relative rounded-2xl overflow-hidden" style="height: 240px;">
+          <img src="https://picsum.photos/seed/luxury-black-car-fleet-dublin/600/480" alt="专属车队" class="w-full h-full object-cover" />
+          <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-primary to-transparent">
+            <p class="text-on-primary text-sm font-sans font-semibold">专属豪华车队</p>
+            <p class="text-on-primary text-xs font-sans opacity-70 mt-0.5">Mercedes-Benz V-Class / S-Class · 持牌导游司机</p>
+          </div>
+        </div>
+
+        <div class="bg-surface-container rounded-2xl p-5">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary text-xl mt-0.5">language</span>
+              <div>
+                <div class="text-sm font-sans font-semibold text-on-surface">中英双语全程</div>
+                <div class="text-xs font-sans text-on-surface-variant mt-0.5">服务全程普通话沟通</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary text-xl mt-0.5">support_agent</span>
+              <div>
+                <div class="text-sm font-sans font-semibold text-on-surface">24h 紧急支援</div>
+                <div class="text-xs font-sans text-on-surface-variant mt-0.5">旅途中随时联系</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary text-xl mt-0.5">verified</span>
+              <div>
+                <div class="text-sm font-sans font-semibold text-on-surface">持牌运营商</div>
+                <div class="text-xs font-sans text-on-surface-variant mt-0.5">爱尔兰旅游局认证</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary text-xl mt-0.5">lock</span>
+              <div>
+                <div class="text-sm font-sans font-semibold text-on-surface">全额保障</div>
+                <div class="text-xs font-sans text-on-surface-variant mt-0.5">行程变动全额退款</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+  REVIEWS — Social proof
+═══════════════════════════════════════════════════ -->
+<section class="section-gap">
+  <div class="max-w-container mx-auto px-16">
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-6 h-px bg-primary opacity-40"></div>
+      <span class="text-xs font-sans font-bold tracking-[0.12em] uppercase text-on-surface-variant">客人评价</span>
+    </div>
+    <h2 class="font-serif font-bold text-[40px] leading-tight text-on-surface mb-10">
+      他们说的，胜过<br/>
+      <span class="text-primary">我们说的一切</span>
+    </h2>
+
+    <div class="grid grid-cols-3 gap-5">
+      <div class="bg-surface-container rounded-2xl p-6">
+        <div class="flex items-center gap-1 mb-3">
+          <span class="text-yellow-400 text-base">★★★★★</span>
+        </div>
+        <p class="font-sans text-[15px] text-on-surface leading-relaxed mb-4">
+          "本来以为只是一次普通旅游，结果每个细节都超出预期。司机会主动讲每个景点的历史故事，感觉像是有个本地朋友在带路。"
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-secondary-container rounded-full flex items-center justify-center">
+            <span class="font-sans font-bold text-sm text-on-secondary-container">王</span>
+          </div>
+          <div>
+            <div class="font-sans font-semibold text-sm text-on-surface">王女士</div>
+            <div class="font-sans text-xs text-on-surface-variant">上海 · 家庭游 · 2024年8月</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-surface-container rounded-2xl p-6">
+        <div class="flex items-center gap-1 mb-3">
+          <span class="text-yellow-400 text-base">★★★★★</span>
+        </div>
+        <p class="font-sans text-[15px] text-on-surface leading-relaxed mb-4">
+          "打了10天高尔夫，每天都是不同球场，难度和风景都完美搭配。预订过程中完全不需要我操心，顾问都安排好了。"
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-secondary-container rounded-full flex items-center justify-center">
+            <span class="font-sans font-bold text-sm text-on-secondary-container">陈</span>
+          </div>
+          <div>
+            <div class="font-sans font-semibold text-sm text-on-surface">陈先生</div>
+            <div class="font-sans text-xs text-on-surface-variant">北京 · 高尔夫之旅 · 2024年6月</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-surface-container rounded-2xl p-6">
+        <div class="flex items-center gap-1 mb-3">
+          <span class="text-yellow-400 text-base">★★★★★</span>
+        </div>
+        <p class="font-sans text-[15px] text-on-surface leading-relaxed mb-4">
+          "我们6个人从来没出过远门，第一次出境游就选择了这家。全程有人照顾，语言完全没有问题，老人和孩子都玩得很开心。"
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-secondary-container rounded-full flex items-center justify-center">
+            <span class="font-sans font-bold text-sm text-on-secondary-container">李</span>
+          </div>
+          <div>
+            <div class="font-sans font-semibold text-sm text-on-surface">李女士</div>
+            <div class="font-sans text-xs text-on-surface-variant">深圳 · 三代家庭游 · 2024年7月</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+  AI PLANNER CTA — Soft, bottom, secondary
+═══════════════════════════════════════════════════ -->
+<section id="planner" class="section-gap mb-0">
+  <div class="max-w-container mx-auto px-16">
+    <div class="bg-surface-container-low border border-outline-variant rounded-3xl p-12 flex items-center justify-between">
+
+      <div class="max-w-xl">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-secondary text-2xl">auto_awesome</span>
+          <span class="text-xs font-sans font-bold tracking-[0.1em] uppercase text-secondary">AI 行程定制</span>
+        </div>
+        <h2 class="font-serif font-bold text-[32px] leading-tight text-on-surface mb-4">
+          在上面没找到完全合适的？<br/>
+          <span class="text-primary">告诉我们你想要什么</span>
+        </h2>
+        <p class="font-sans text-[15px] text-on-surface-variant leading-relaxed mb-6">
+          每个人的旅行都应该是专属的。填写几个问题，我们的顾问会在<strong class="text-on-surface">24小时内</strong>为你设计一份量身定制的爱尔兰行程。
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-surface-container text-on-surface-variant text-xs font-sans px-3 py-1.5 rounded-full border border-outline-variant">自定义出发日期</span>
+          <span class="bg-surface-container text-on-surface-variant text-xs font-sans px-3 py-1.5 rounded-full border border-outline-variant">人数任意</span>
+          <span class="bg-surface-container text-on-surface-variant text-xs font-sans px-3 py-1.5 rounded-full border border-outline-variant">任意预算</span>
+          <span class="bg-surface-container text-on-surface-variant text-xs font-sans px-3 py-1.5 rounded-full border border-outline-variant">特殊需求</span>
+        </div>
+      </div>
+
+      <div class="ml-8 flex-shrink-0">
+        <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant w-72">
+          <h3 class="font-sans font-semibold text-on-surface mb-4 text-base">快速咨询</h3>
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs font-sans text-on-surface-variant font-medium block mb-1">你想去多少天？</label>
+              <select class="w-full border border-outline rounded-lg px-3 py-2 text-sm font-sans text-on-surface bg-surface-container-lowest focus:outline-none focus:border-primary transition-colors">
+                <option>7天（最受欢迎）</option>
+                <option>4-5天（短途精华）</option>
+                <option>10-14天（深度环岛）</option>
+                <option>自定义天数</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-sans text-on-surface-variant font-medium block mb-1">主要兴趣</label>
+              <div class="grid grid-cols-2 gap-1.5">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" class="accent-primary" checked />
+                  <span class="text-xs font-sans text-on-surface">自然风光</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" class="accent-primary" />
+                  <span class="text-xs font-sans text-on-surface">高尔夫</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" class="accent-primary" />
+                  <span class="text-xs font-sans text-on-surface">历史文化</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" class="accent-primary" />
+                  <span class="text-xs font-sans text-on-surface">美食体验</span>
+                </label>
+              </div>
+            </div>
+            <div>
+              <label class="text-xs font-sans text-on-surface-variant font-medium block mb-1">微信 / 手机号</label>
+              <input type="text" placeholder="方便顾问联系你" class="w-full border border-outline rounded-lg px-3 py-2 text-sm font-sans text-on-surface bg-surface-container-lowest focus:outline-none focus:border-primary transition-colors placeholder:text-outline" />
+            </div>
+            <button class="w-full bg-primary text-on-primary font-sans font-semibold py-3 rounded-xl hover:bg-primary-container transition-colors text-sm">
+              提交，等待顾问回复
+            </button>
+          </div>
+          <p class="text-center text-xs font-sans text-on-surface-variant mt-3 opacity-70">通常在24小时内回复 · 完全免费</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+  FOOTER
+═══════════════════════════════════════════════════ -->
+<footer class="mt-20 bg-inverse-surface">
+  <div class="max-w-container mx-auto px-16 py-14">
+    <div class="grid grid-cols-12 gap-8 mb-10">
+
+      <!-- Brand -->
+      <div class="col-span-4">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-8 bg-inverse-primary rounded-lg flex items-center justify-center">
+            <span class="text-primary text-xs font-serif font-bold leading-none">EE</span>
+          </div>
+          <span class="font-serif font-semibold text-inverse-on-surface text-lg tracking-tight">Eire Elite</span>
+        </div>
+        <p class="font-sans text-sm text-inverse-on-surface opacity-60 leading-relaxed max-w-xs">
+          爱尔兰本地高端旅行定制服务。大使馆接待级别，服务每一位渴望真正认识爱尔兰的旅行者。
+        </p>
+        <div class="mt-5 flex items-center gap-3">
+          <div class="w-8 h-8 bg-inverse-on-surface bg-opacity-10 rounded-lg flex items-center justify-center cursor-pointer hover:bg-opacity-20 transition">
+            <span class="text-inverse-on-surface text-xs font-bold">微</span>
+          </div>
+          <div class="w-8 h-8 bg-inverse-on-surface bg-opacity-10 rounded-lg flex items-center justify-center cursor-pointer hover:bg-opacity-20 transition">
+            <span class="text-inverse-on-surface text-xs font-bold">抖</span>
+          </div>
+          <div class="w-8 h-8 bg-inverse-on-surface bg-opacity-10 rounded-lg flex items-center justify-center cursor-pointer hover:bg-opacity-20 transition">
+            <span class="text-inverse-on-surface text-xs font-bold">红</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="col-span-2">
+        <h5 class="font-sans font-semibold text-inverse-on-surface text-sm mb-4">精选路线</h5>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-inverse-on-surface opacity-50 text-sm font-sans hover:opacity-80 transition-opacity">爱尔兰西海岸</a></li>
+          <li><a href="#" class="text-inverse-on-surface opacity-50 text-sm font-sans hover:opacity-80 transition-opacity">都柏林深度游</a></li>
+          <li><a href="#" class="text-inverse-on-surface opacity-50 text-sm font-sans hover:opacity-80 transition-opacity">环岛大环线</a></li>
+          <li><a href="#" class="text-inverse-on-surface opacity-50 text-sm font-sans hover:opacity-80 transition-opacity">北爱尔兰</a></li>
+          <li><a href="#" class="text-inverse-on-surface opacity-50 text-sm font-sans hover:opacity-80 transition-opacity">跨国联游</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-2">
+        <h5 class="font-sans font-semibold text-inverse-on-surface text-sm mb-4">服务</h5>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-inverse-on-surface opacity-50 text-sm font-sans hover:opacity-80 transition-opacity">高尔夫专区</a></li>
+          <li><a href="#" class="text-inverse-on-surface opacity-50 text-sm font-sans hover:opacity-80 transition-opacity">私人定制</a></li>
+          <li><a href="#" class="text-inverse-on-surface opacity-50 text-sm font-sans hover:opacity-80 transition-opacity">企业接待</a></li>
+          <li><a href="#" class="text-inverse-on-surface opacity-50 text-sm font-sans hover:opacity-80 transition-opacity">信任背书</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-4">
+        <h5 class="font-sans font-semibold text-inverse-on-surface text-sm mb-4">联系我们</h5>
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-inverse-on-surface opacity-40 text-base">location_on</span>
+            <span class="text-inverse-on-surface opacity-50 text-sm font-sans">Dublin, Ireland</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-inverse-on-surface opacity-40 text-base">mail</span>
+            <span class="text-inverse-on-surface opacity-50 text-sm font-sans">hello@eireelite.com</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-inverse-on-surface opacity-40 text-base">chat</span>
+            <span class="text-inverse-on-surface opacity-50 text-sm font-sans">微信：EireElite</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="border-t border-inverse-on-surface border-opacity-10 pt-6 flex items-center justify-between">
+      <p class="font-sans text-xs text-inverse-on-surface opacity-40">© 2024 Eire Elite. 爱尔兰旅游局持牌运营商</p>
+      <p class="font-sans text-xs text-inverse-on-surface opacity-40">沪ICP备XXXXXX号</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

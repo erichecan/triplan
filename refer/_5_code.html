@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-misty-overlay {
+            backdrop-filter: blur(20px);
+            background-color: rgba(255, 255, 255, 0.85);
+        }
+        .custom-shadow-shamrock {
+            box-shadow: 0 10px 30px -10px rgba(0, 75, 35, 0.15);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#324250",
+                        "surface-tint": "#2a6a3f",
+                        "on-primary-container": "#79bb87",
+                        "on-primary-fixed": "#00210c",
+                        "secondary": "#56642b",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#004b23",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c0c9be",
+                        "surface-dim": "#d8dbd5",
+                        "on-tertiary-fixed": "#0d1d2a",
+                        "outline": "#707970",
+                        "secondary-fixed-dim": "#bdce89",
+                        "tertiary-fixed": "#d4e4f6",
+                        "surface-variant": "#e1e3dd",
+                        "inverse-on-surface": "#eff2eb",
+                        "secondary-fixed": "#d9eaa3",
+                        "surface-container-highest": "#e1e3dd",
+                        "on-tertiary-container": "#9eaebf",
+                        "on-secondary-fixed-variant": "#3e4c16",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#394857",
+                        "on-secondary-fixed": "#161f00",
+                        "on-background": "#191d19",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f2f4ee",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#404941",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#b8c8da",
+                        "surface-container-high": "#e6e9e3",
+                        "on-primary-fixed-variant": "#0b5229",
+                        "inverse-primary": "#93d6a0",
+                        "surface-bright": "#f8faf4",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191d19",
+                        "primary-fixed": "#aef2bb",
+                        "background": "#f8faf4",
+                        "primary-fixed-dim": "#93d6a0",
+                        "primary": "#003215",
+                        "surface-container": "#ecefe8",
+                        "inverse-surface": "#2e312d",
+                        "tertiary": "#1c2c39",
+                        "secondary-container": "#d6e7a1",
+                        "surface": "#f8faf4",
+                        "on-secondary-container": "#5a682f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "section-gap": "120px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Noto Serif"],
+                        "h1": ["Noto Serif"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "h2": ["Noto Serif"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "button": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "h3": ["28px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "600"}],
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "h2": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "button": ["15px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border-b border-zinc-100 dark:border-zinc-800 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-emerald-900 dark:text-emerald-500 cursor-pointer transition-transform duration-200 active:scale-95" data-icon="menu">menu</span>
+<span class="text-xl font-serif font-bold text-emerald-900 dark:text-emerald-500 tracking-tight">Eire Elite</span>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-emerald-900 dark:text-emerald-500 cursor-pointer transition-transform duration-200 active:scale-95" data-icon="search">search</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-12 px-margin-mobile flex flex-col gap-10 max-w-lg mx-auto">
+<!-- Hero Section / Context -->
+<section class="flex flex-col gap-4">
+<div class="w-full h-48 rounded-xl overflow-hidden relative custom-shadow-shamrock">
+<img class="w-full h-full object-cover" data-alt="A serene landscape of the Cliffs of Moher in Ireland at dusk. The sky is a gradient of soft violet and gold, casting a gentle light over the rugged green peaks and the misty Atlantic ocean below. The atmosphere is quiet, luxurious, and deeply rooted in heritage, featuring a minimalist aesthetic with wide-angle perspective." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOsUCEn8QMEeTR-_HZk1SV1hEN2QHfDmyX_3mwh7vGUTsV4KwSqjAOzOSPlflP449FFBsDm1qTb9kKD0ohWYFuGXYXBIGvmd0ceA_u40748wfRFjgj0dALQyLUp2eRTYize3ij0gmene3wgPx9eHwoDCimC2-gXyIEY7v27MVGCOoCiYABfwhpLOpL5nwm1g0N5LuWwRTKo3nnfyhHrbEk32uWVEXK5Qw5h84GEURKINFYoufzbgDXcZEL-Yir8JvqFqy6lsj2lXvM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/60 to-transparent"></div>
+<div class="absolute bottom-4 left-6">
+<h1 class="font-h3 text-h3 text-white">Trip Planner</h1>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="flex flex-col gap-2 mt-4">
+<div class="flex justify-between items-center px-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Planning Status</span>
+<span class="font-label-caps text-label-caps text-amber-600">65% Complete</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-amber-600 transition-all duration-700 ease-out" style="width: 65%"></div>
+</div>
+</div>
+</section>
+<!-- AI Interactive Form -->
+<section class="bg-surface-container-lowest p-8 rounded-xl custom-shadow-shamrock flex flex-col gap-10">
+<!-- Step 1: Travelers -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-xs">01</span>
+<h2 class="font-h3 text-h3 text-primary-container text-[20px]">Travel Party</h2>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<label class="relative flex flex-col items-center p-4 border-2 border-surface-container rounded-lg cursor-pointer transition-all hover:bg-surface-container-low has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50/30">
+<input checked="" class="sr-only" name="travelers" type="radio" value="Solo"/>
+<span class="material-symbols-outlined text-primary-container mb-2" data-icon="person">person</span>
+<span class="font-button text-button text-primary">Solo</span>
+</label>
+<label class="relative flex flex-col items-center p-4 border-2 border-surface-container rounded-lg cursor-pointer transition-all hover:bg-surface-container-low has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50/30">
+<input class="sr-only" name="travelers" type="radio" value="Couple"/>
+<span class="material-symbols-outlined text-primary-container mb-2" data-icon="group">group</span>
+<span class="font-button text-button text-primary">Couple</span>
+</label>
+<label class="relative flex flex-col items-center p-4 border-2 border-surface-container rounded-lg cursor-pointer transition-all hover:bg-surface-container-low has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50/30">
+<input class="sr-only" name="travelers" type="radio" value="Family"/>
+<span class="material-symbols-outlined text-primary-container mb-2" data-icon="family_restroom">family_restroom</span>
+<span class="font-button text-button text-primary">Family</span>
+</label>
+<label class="relative flex flex-col items-center p-4 border-2 border-surface-container rounded-lg cursor-pointer transition-all hover:bg-surface-container-low has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50/30">
+<input class="sr-only" name="travelers" type="radio" value="Group"/>
+<span class="material-symbols-outlined text-primary-container mb-2" data-icon="groups">groups</span>
+<span class="font-button text-button text-primary">Group</span>
+</label>
+</div>
+</div>
+<!-- Step 2: Budget -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-xs">02</span>
+<h2 class="font-h3 text-h3 text-primary-container text-[20px]">Service Tier</h2>
+</div>
+<div class="bg-surface-container-low p-2 rounded-xl flex gap-1">
+<button class="flex-1 py-3 px-2 rounded-lg font-button text-button transition-all bg-white shadow-sm text-primary ring-1 ring-amber-600">Luxury</button>
+<button class="flex-1 py-3 px-2 rounded-lg font-button text-button transition-all text-on-surface-variant hover:bg-white/50">Premium</button>
+<button class="flex-1 py-3 px-2 rounded-lg font-button text-button transition-all text-on-surface-variant hover:bg-white/50">Comfort</button>
+</div>
+<p class="text-[12px] text-on-surface-variant italic px-1 font-body-md">Luxury includes private chauffeurs, 5-star castles, and exclusive estate access.</p>
+</div>
+<!-- Step 3: Duration & Season -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-xs">03</span>
+<h2 class="font-h3 text-h3 text-primary-container text-[20px]">Timing</h2>
+</div>
+<div class="flex flex-col gap-3">
+<div class="relative">
+<label class="absolute -top-2 left-3 bg-surface-container-lowest px-1 text-[10px] font-label-caps text-on-surface-variant uppercase">Duration</label>
+<select class="w-full p-4 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary focus:ring-2 focus:ring-amber-600 focus:border-amber-600 appearance-none">
+<option>7 Days - Essential Ireland</option>
+<option>10 Days - Wild Atlantic Way</option>
+<option>14 Days - The Grand Tour</option>
+<option>Custom Duration</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-4 text-outline pointer-events-none" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</div>
+<div class="relative">
+<label class="absolute -top-2 left-3 bg-surface-container-lowest px-1 text-[10px] font-label-caps text-on-surface-variant uppercase">Season</label>
+<select class="w-full p-4 bg-transparent border border-outline-variant rounded-lg font-body-md text-primary focus:ring-2 focus:ring-amber-600 focus:border-amber-600 appearance-none">
+<option>Spring (Mar-May)</option>
+<option>Summer (Jun-Aug)</option>
+<option selected="">Autumn (Sep-Nov)</option>
+<option>Winter (Dec-Feb)</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-4 text-outline pointer-events-none" data-icon="calendar_month">calendar_month</span>
+</div>
+</div>
+</div>
+<!-- Step 4: Interests -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-xs">04</span>
+<h2 class="font-h3 text-h3 text-primary-container text-[20px]">Interests</h2>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full border border-amber-600 bg-amber-50 text-amber-900 font-button text-[13px] flex items-center gap-2">
+                        Nature <span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+</button>
+<button class="px-4 py-2 rounded-full border border-amber-600 bg-amber-50 text-amber-900 font-button text-[13px] flex items-center gap-2">
+                        Golf <span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-button text-[13px] hover:border-amber-600 transition-colors">History</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-button text-[13px] hover:border-amber-600 transition-colors">Food</button>
+<button class="px-4 py-2 rounded-full border border-amber-600 bg-amber-50 text-amber-900 font-button text-[13px] flex items-center gap-2">
+                        Whiskey <span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-button text-[13px] hover:border-amber-600 transition-colors">Culture</button>
+</div>
+</div>
+<!-- CTA -->
+<div class="pt-6 border-t border-surface-container flex flex-col gap-6">
+<button class="w-full py-5 bg-primary-container text-white font-button text-button rounded-lg custom-shadow-shamrock active:scale-95 transition-transform duration-200">
+                    Generate My Personal Itinerary
+                </button>
+<div class="flex items-center justify-center gap-3 text-on-surface-variant opacity-70">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified">verified</span>
+<p class="text-[11px] font-label-caps uppercase tracking-widest text-center">Our experts will refine your plan within 24 hours.</p>
+</div>
+</div>
+</section>
+<!-- Itinerary Preview Card -->
+<section class="flex flex-col gap-6">
+<h3 class="font-h3 text-[18px] text-primary px-1">Curated Inspiration</h3>
+<div class="relative rounded-xl overflow-hidden custom-shadow-shamrock bg-white">
+<div class="h-40 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A lush, rolling green golf course in Ireland, overlooking a misty coastline. The morning light is soft and diffused, highlighting the dew on the grass and the ancient stone architecture of a nearby clubhouse. The scene is elegant, exclusive, and representative of a high-end luxury golf tour aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD93Uo_cK7gB7zVswcuz40n6dwP3BUT5DN99v5gsGP26cHIL5UpYs-t73fDICxF6hIcL_OAe6PnDoq_PEmdtDm2GXjQ_KW6GX_eRc6mX84n0pgqRgJZFAA_Wv2AwfypC4Ie-BZO76F8B97K6SeQFCkQgThLUAx4i8KNsJ4QVwtcopuKDMCl6rDtZJx8ot9iu6qYRINuW30fP3N4P5cDnoLCrcjPQ3k5BVrUjhpFVAziZFJVLAvo37R_9IqeBz8Xbeh0P2mUevZdDILH"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-3">
+<h4 class="font-h3 text-[16px] text-primary-container">The Royal Dublin Experience</h4>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded-md text-[10px] font-label-caps">LUXURY TIER</span>
+</div>
+<p class="text-on-surface-variant text-[14px] leading-relaxed mb-4">A sample itinerary featuring the finest links in the East, combined with private whiskey tastings and historical castle stays.</p>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-amber-600" data-icon="schedule">schedule</span>
+<span class="text-[12px] font-body-md">5 Days</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-amber-600" data-icon="location_on">location_on</span>
+<span class="text-[12px] font-body-md">Dublin, Wicklow</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- NavigationDrawer (Mobile Focused View Control) -->
+<nav class="fixed inset-y-0 left-0 z-[60] p-6 bg-white dark:bg-zinc-900 h-full w-80 rounded-r-lg shadow-2xl dark:shadow-zinc-950/50 -translate-x-full transition-transform duration-300" id="drawer">
+<div class="text-2xl font-serif font-black text-emerald-900 dark:text-emerald-500 mb-8">Eire Elite Travel</div>
+<div class="flex flex-col gap-2 divide-y divide-zinc-100 dark:divide-zinc-800">
+<a class="p-4 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-lg flex items-center gap-4 transition-transform hover:translate-x-2 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span> Home
+            </a>
+<a class="p-4 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-lg flex items-center gap-4 transition-transform hover:translate-x-2 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="golf_course">golf_course</span> Golf Tours
+            </a>
+<a class="p-4 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-900 dark:text-emerald-400 font-bold rounded-lg flex items-center gap-4 transition-transform hover:translate-x-2 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span> Trip Planner
+            </a>
+<a class="p-4 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-lg flex items-center gap-4 transition-transform hover:translate-x-2 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="auto_graph">auto_graph</span> Success Stories
+            </a>
+<a class="p-4 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-lg flex items-center gap-4 transition-transform hover:translate-x-2 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span> Contact Us
+            </a>
+</div>
+</nav>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 flex flex-col items-center gap-6 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800">
+<div class="text-lg font-serif font-bold text-emerald-900 dark:text-emerald-500">Eire Elite</div>
+<nav class="flex gap-6">
+<a class="font-sans text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-emerald-800 dark:hover:text-emerald-400 transition-colors" href="#">Privacy Policy</a>
+<a class="font-sans text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-emerald-800 dark:hover:text-emerald-400 transition-colors" href="#">Terms of Service</a>
+<a class="font-sans text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-emerald-800 dark:hover:text-emerald-400 transition-colors" href="#">Social Media</a>
+</nav>
+<p class="font-sans text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 text-center leading-loose">
+            © 2024 Eire Elite Travel. Crafted for the Discerning Traveler.
+        </p>
+</footer>
+</body></html>
